@@ -1,6 +1,0 @@
-export { Stepper } from './stepper'
-export type { StepperProps } from './stepper'
-export { StepperStep } from './stepper-step'
-export type { StepperStepProps } from './stepper-step'
-export { useStepperContext } from './stepper-context'
-export type { StepperContextValue } from './stepper-context'

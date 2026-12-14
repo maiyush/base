@@ -1,5 +1,0 @@
-export * from './calendar-agenda-view'
-export * from './calendar-event-dialog'
-export * from './calendar-month-view'
-export * from './calendar-toolbar'
-export * from './calendar-week-view'
