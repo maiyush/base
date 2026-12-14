@@ -1,0 +1,19 @@
+{
+  "not_found": "Notificación no encontrada",
+  "card_assigned": "Te asignaron a una tarjeta",
+  "card_assigned_named": "Te asignaron a la tarjeta \"{title}\"",
+  "event_assigned": "Te agregaron a un evento",
+  "event_assigned_named": "Te agregaron al evento \"{title}\"",
+  "in_calendar": "En la agenda {table}",
+  "in_board": "En el tablero {table}",
+  "open_event": "Abrir evento",
+  "open_card": "Abrir tarjeta",
+  "forum_reply": "Alguien respondió tu mensaje",
+  "forum_reply_in": "Nueva respuesta en #{channel}",
+  "forum_mention": "Te mencionaron en un mensaje",
+  "forum_mention_in": "Te mencionaron en #{channel}",
+  "open_reply": "Abrir respuesta",
+  "open_message": "Abrir mensaje",
+  "card_mention": "Te mencionaron en una tarjeta",
+  "card_mention_in": "Te mencionaron en \"{title}\""
+}

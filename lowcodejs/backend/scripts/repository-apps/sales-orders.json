@@ -1,0 +1,223 @@
+{
+  "id": "sales-orders",
+  "name": "Pedidos de Venda",
+  "prefix": "Pedidos",
+  "description": "Pedido do aceite à entrega: itens, condição de pagamento e a situação de faturamento de cada venda.",
+  "category": "Vendas",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Clientes",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Documento",
+          "type": "TEXT_SHORT",
+          "format": "CNPJ"
+        },
+        {
+          "name": "E-mail",
+          "type": "TEXT_SHORT",
+          "format": "EMAIL"
+        },
+        {
+          "name": "Cidade",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Vendedor",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Supermercados União",
+          "Documento": "70.707.707/0001-18",
+          "E-mail": "compras@uniao.com.br",
+          "Cidade": "Campinas"
+        },
+        {
+          "Nome": "Padaria Estrela",
+          "Documento": "80.808.808/0001-39",
+          "E-mail": "estrela@padaria.com.br",
+          "Cidade": "Sorocaba"
+        }
+      ]
+    },
+    {
+      "name": "Produtos",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "SKU",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Preço",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Unidade",
+          "type": "DROPDOWN",
+          "options": [
+            "Unidade",
+            "Caixa",
+            "Quilo",
+            "Litro"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Café torrado 500g",
+          "SKU": "CAF-500",
+          "Preço": "22.90",
+          "Unidade": "Unidade"
+        },
+        {
+          "Nome": "Farinha de trigo 25kg",
+          "SKU": "FAR-25",
+          "Preço": "118.00",
+          "Unidade": "Caixa"
+        }
+      ]
+    },
+    {
+      "name": "Pedidos",
+      "fields": [
+        {
+          "name": "Número",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Previsão de entrega",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Valor total",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Condição",
+          "type": "DROPDOWN",
+          "options": [
+            "À vista",
+            "30 dias",
+            "30/60",
+            "30/60/90"
+          ]
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Em separação",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Faturado",
+              "color": "#3b82f6"
+            },
+            {
+              "label": "Entregue",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Cancelado",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Cliente",
+          "type": "RELATIONSHIP",
+          "table": "Clientes"
+        }
+      ],
+      "rows": [
+        {
+          "Número": "PV-5001",
+          "Data": "12/06/2026",
+          "Previsão de entrega": "18/06/2026",
+          "Valor total": "2290.00",
+          "Condição": "30 dias",
+          "Situação": "Entregue",
+          "Cliente": "Supermercados União"
+        },
+        {
+          "Número": "PV-5002",
+          "Data": "25/06/2026",
+          "Previsão de entrega": "02/07/2026",
+          "Valor total": "1180.00",
+          "Condição": "À vista",
+          "Situação": "Em separação",
+          "Cliente": "Padaria Estrela"
+        }
+      ]
+    },
+    {
+      "name": "Itens do Pedido",
+      "fields": [
+        {
+          "name": "Referência",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Quantidade",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Preço praticado",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Pedido",
+          "type": "RELATIONSHIP",
+          "table": "Pedidos"
+        },
+        {
+          "name": "Produto",
+          "type": "RELATIONSHIP",
+          "table": "Produtos"
+        }
+      ],
+      "rows": [
+        {
+          "Referência": "PV-5001-1",
+          "Quantidade": "100",
+          "Preço praticado": "22.90",
+          "Pedido": "PV-5001",
+          "Produto": "Café torrado 500g"
+        },
+        {
+          "Referência": "PV-5002-1",
+          "Quantidade": "10",
+          "Preço praticado": "118.00",
+          "Pedido": "PV-5002",
+          "Produto": "Farinha de trigo 25kg"
+        }
+      ]
+    }
+  ]
+}

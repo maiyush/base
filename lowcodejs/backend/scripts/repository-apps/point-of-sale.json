@@ -1,0 +1,245 @@
+{
+  "id": "point-of-sale",
+  "name": "PDV e Fechamento de Caixa",
+  "prefix": "PDV",
+  "description": "Vendas de balcão por turno: cupons, formas de pagamento e a conferência de cada fechamento de caixa.",
+  "category": "Vendas",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Operadores",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Matrícula",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Usuário",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Carla Nunes",
+          "Matrícula": "OP-01"
+        },
+        {
+          "Nome": "Diego Alves",
+          "Matrícula": "OP-02"
+        }
+      ]
+    },
+    {
+      "name": "Produtos",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Código de barras",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Preço",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Estoque atual",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Água mineral 500ml",
+          "Código de barras": "7891000100103",
+          "Preço": "3.50",
+          "Estoque atual": "240"
+        },
+        {
+          "Nome": "Salgado assado",
+          "Código de barras": "7891000100202",
+          "Preço": "8.00",
+          "Estoque atual": "60"
+        }
+      ]
+    },
+    {
+      "name": "Turnos",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Abertura",
+          "type": "DATE",
+          "format": "DD_MM_YYYY_HH_MM_SS"
+        },
+        {
+          "name": "Fechamento",
+          "type": "DATE",
+          "format": "DD_MM_YYYY_HH_MM_SS"
+        },
+        {
+          "name": "Fundo de troco",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Diferença",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Aberto",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Conferido",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Divergente",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Operador",
+          "type": "RELATIONSHIP",
+          "table": "Operadores"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "TUR-2026-06-20-M",
+          "Abertura": "20/06/2026 08:00:00",
+          "Fechamento": "20/06/2026 14:00:00",
+          "Fundo de troco": "200.00",
+          "Diferença": "0.00",
+          "Situação": "Conferido",
+          "Operador": "Carla Nunes"
+        },
+        {
+          "Identificação": "TUR-2026-06-20-T",
+          "Abertura": "20/06/2026 14:00:00",
+          "Fundo de troco": "200.00",
+          "Situação": "Aberto",
+          "Operador": "Diego Alves"
+        }
+      ]
+    },
+    {
+      "name": "Cupons",
+      "fields": [
+        {
+          "name": "Número",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Emissão",
+          "type": "DATE",
+          "format": "DD_MM_YYYY_HH_MM_SS"
+        },
+        {
+          "name": "Valor",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Pagamento",
+          "type": "DROPDOWN",
+          "options": [
+            "Dinheiro",
+            "Débito",
+            "Crédito",
+            "Pix",
+            "Vale"
+          ]
+        },
+        {
+          "name": "Turno",
+          "type": "RELATIONSHIP",
+          "table": "Turnos"
+        }
+      ],
+      "rows": [
+        {
+          "Número": "CP-000841",
+          "Emissão": "20/06/2026 09:12:00",
+          "Valor": "11.50",
+          "Pagamento": "Pix",
+          "Turno": "TUR-2026-06-20-M"
+        },
+        {
+          "Número": "CP-000842",
+          "Emissão": "20/06/2026 09:31:00",
+          "Valor": "24.00",
+          "Pagamento": "Débito",
+          "Turno": "TUR-2026-06-20-M"
+        }
+      ]
+    },
+    {
+      "name": "Itens do Cupom",
+      "fields": [
+        {
+          "name": "Referência",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Quantidade",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Valor unitário",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Cupom",
+          "type": "RELATIONSHIP",
+          "table": "Cupons"
+        },
+        {
+          "name": "Produto",
+          "type": "RELATIONSHIP",
+          "table": "Produtos"
+        }
+      ],
+      "rows": [
+        {
+          "Referência": "CP-000841-1",
+          "Quantidade": "1",
+          "Valor unitário": "3.50",
+          "Cupom": "CP-000841",
+          "Produto": "Água mineral 500ml"
+        },
+        {
+          "Referência": "CP-000842-1",
+          "Quantidade": "3",
+          "Valor unitário": "8.00",
+          "Cupom": "CP-000842",
+          "Produto": "Salgado assado"
+        }
+      ]
+    }
+  ]
+}

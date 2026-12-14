@@ -1,0 +1,35 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "claude-code-setup@claude-plugins-official": true,
+    "claude-security@claude-plugins-official": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-dangerous-git.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Padrão Maiyu: antes de código ou decisão, skill maiyu-standards (AGENTS.md → _standards/ → _doc-lib: a entrada do assunto e a página oficial do link). Tokens: caveman + ponytail + rtk + context-mode + code-review-graph, sempre.'"
+          }
+        ]
+      }
+    ]
+  }
+}

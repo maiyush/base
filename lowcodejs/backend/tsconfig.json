@@ -1,0 +1,44 @@
+{
+  "compilerOptions": {
+    // Aliases come from package.json#imports (#core/*, #services/*...). The
+    // `development` condition points to the .ts; `default`, to the build's .js.
+    "customConditions": ["development"],
+    "typeRoots": ["_types", "./node_modules/@types"],
+    "types": ["node"],
+    "target": "ES2024",
+    "module": "ESNext",
+    "lib": ["ES2024"],
+    "rootDir": "./",
+    "outDir": "./build",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noUncheckedIndexedAccess": true,
+    "noUncheckedSideEffectImports": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": false,
+    "resolveJsonModule": true
+  },
+  "include": [
+    "scripts",
+    "app",
+    "bin",
+    "commands",
+    "config",
+    "start",
+    "database",
+    "_types",
+    "tests"
+  ],
+  "exclude": ["node_modules", "build"]
+}

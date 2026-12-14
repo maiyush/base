@@ -1,0 +1,264 @@
+{
+  "id": "it-inventory",
+  "name": "Inventário de TI",
+  "prefix": "TI",
+  "description": "Parque de equipamentos e licenças com termo de responsabilidade, garantia e histórico de movimentação.",
+  "category": "TI e Produto",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Tipos de Equipamento",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Vida útil em meses",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Depreciação anual",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Notebook",
+          "Vida útil em meses": "48",
+          "Depreciação anual": "25.00"
+        },
+        {
+          "Nome": "Monitor",
+          "Vida útil em meses": "60",
+          "Depreciação anual": "20.00"
+        },
+        {
+          "Nome": "Celular corporativo",
+          "Vida útil em meses": "36",
+          "Depreciação anual": "33.00"
+        }
+      ]
+    },
+    {
+      "name": "Equipamentos",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Patrimônio",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Número de série",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Aquisição",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Garantia até",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Valor",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Em uso",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Em estoque",
+              "color": "#3b82f6"
+            },
+            {
+              "label": "Manutenção",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Baixado",
+              "color": "#64748b"
+            }
+          ]
+        },
+        {
+          "name": "Tipo",
+          "type": "RELATIONSHIP",
+          "table": "Tipos de Equipamento"
+        },
+        {
+          "name": "Usuário atual",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "NB-2291 — Dell Latitude 5440",
+          "Patrimônio": "NB-2291",
+          "Número de série": "SN8842LK",
+          "Aquisição": "12/03/2025",
+          "Garantia até": "12/03/2028",
+          "Valor": "6800.00",
+          "Situação": "Em uso",
+          "Tipo": "Notebook"
+        },
+        {
+          "Identificação": "MN-0884 — LG 24\"",
+          "Patrimônio": "MN-0884",
+          "Número de série": "SN2210MG",
+          "Aquisição": "12/03/2025",
+          "Garantia até": "12/03/2027",
+          "Valor": "890.00",
+          "Situação": "Em uso",
+          "Tipo": "Monitor"
+        },
+        {
+          "Identificação": "NB-2410 — Lenovo ThinkPad",
+          "Patrimônio": "NB-2410",
+          "Número de série": "SN9931TP",
+          "Aquisição": "02/02/2026",
+          "Garantia até": "02/02/2029",
+          "Valor": "7400.00",
+          "Situação": "Em estoque",
+          "Tipo": "Notebook"
+        }
+      ]
+    },
+    {
+      "name": "Licenças de Software",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Fabricante",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Chave",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Assentos",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Assentos usados",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Renovação",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Custo anual",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Suíte de escritório",
+          "Fabricante": "Fornecedor A",
+          "Assentos": "120",
+          "Assentos usados": "98",
+          "Renovação": "01/09/2026",
+          "Custo anual": "54000.00"
+        },
+        {
+          "Nome": "Antivírus corporativo",
+          "Fabricante": "Fornecedor B",
+          "Assentos": "150",
+          "Assentos usados": "141",
+          "Renovação": "15/11/2026",
+          "Custo anual": "18000.00"
+        }
+      ]
+    },
+    {
+      "name": "Movimentações",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Tipo",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Entrega",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Devolução",
+              "color": "#3b82f6"
+            },
+            {
+              "label": "Envio a manutenção",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Baixa",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Observação",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Termo assinado",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Equipamento",
+          "type": "RELATIONSHIP",
+          "table": "Equipamentos"
+        },
+        {
+          "name": "Responsável",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "MOV-0912",
+          "Data": "15/06/2026",
+          "Tipo": "Entrega",
+          "Observação": "Entregue com carregador e mochila.",
+          "Equipamento": "NB-2291 — Dell Latitude 5440"
+        }
+      ]
+    }
+  ]
+}

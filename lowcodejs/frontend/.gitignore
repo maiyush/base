@@ -1,0 +1,28 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+count.txt
+.env
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+todos.json
+
+!src/routes/_private/logs
+!src/routes/_private/logs/**
+.scratch-*
+
+# Playwright output and session (e2e/): they stay on the machine
+e2e/results/
+e2e/.auth/
+# Session of the setup wizard e2e (cookies), written relative to frontend/
+.auth/
+e2e/fixtures-files/
+
+# Paraglide output: compiled from `messages/` by the Vite plugin (dev, build,
+# unit tests) and by `pnpm i18n:compile` (before lint and typecheck)
+src/paraglide/

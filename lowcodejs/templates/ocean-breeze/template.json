@@ -1,0 +1,17 @@
+{
+  "id": "ocean-breeze",
+  "name": "Brisa do oceano",
+  "version": "1.0.0",
+  "author": "tweakcn (Apache-2.0)",
+  "description": "Verde-água e azul claro, leve e arejado.",
+  "preview": "preview.webp",
+  "fonts": [],
+  "supports": {
+    "darkMode": true
+  },
+  "customizable": [
+    "primary",
+    "radius",
+    "fontSans"
+  ]
+}

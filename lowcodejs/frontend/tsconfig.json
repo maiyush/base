@@ -1,0 +1,35 @@
+{
+  // Resolucao, alvo e o resto da base vem do preset do Nitro; o piso da regua
+  // se soma por cima e nunca afrouxa (_standards/tooling.md §3;
+  // _doc-lib/nitro.md, `tsconfig.json → { "extends": "nitro/tsconfig" }`).
+  "extends": "nitro/tsconfig",
+  "include": ["**/*.ts", "**/*.tsx", "eslint.config.js", "prettier.config.js"],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["vite/client", "vitest/globals"],
+    "noEmit": true,
+
+    /* Piso da regua */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    // Acesso por indice (`arr[i]`, `Record`, grupo de regex) vem como
+    // `T | undefined`: https://www.typescriptlang.org/tsconfig/#noUncheckedIndexedAccess
+    "noUncheckedIndexedAccess": true,
+    "noUncheckedSideEffectImports": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "rootDir": ".",
+    // O alias `#/*` mora no campo `imports` do `package.json`. O TypeScript nao
+    // completa a extensao do alvo de `imports` (`./src/lib/validator` sem
+    // `.ts` nao resolve), e o runner do Playwright so le alias de `paths`
+    // (_doc-lib/playwright.md#docs/test-typescript): o mesmo mapa entra aqui.
+    "paths": {
+      "#/*": ["./src/*"]
+    }
+  }
+}

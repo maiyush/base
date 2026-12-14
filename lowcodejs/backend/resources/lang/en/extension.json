@@ -1,0 +1,16 @@
+{
+  "unavailable": "Extension unavailable: the manifest was not found in the current boot",
+  "has_table_binding": "Extension bound to tables: unbind the scope before deactivating it",
+  "table_scope_plugins_only": "Table scope only applies to plugins",
+  "table_scope_all_not_supported": "This plugin must be bound to specific tables",
+  "table_settings_plugins_only": "Table settings only apply to plugins",
+  "bulk_settings_guard_only": "Bulk settings are only supported by row-access-guard plugins",
+  "not_found": "Extension not found",
+  "guard_not_registered": "row-access-guard plugin not registered",
+  "bulk_configure_table_settings_error": "Error configuring the settings in bulk",
+  "scope_table_not_found": "One of the scope tables does not exist",
+  "configure_table_scope_error": "Error configuring the table scope",
+  "toggle_extension_error": "Error toggling the extension status",
+  "field_error_pick_tables": "Pick the tables one by one",
+  "field_error_tables_of_workspace": "Pick tables from this workspace"
+}

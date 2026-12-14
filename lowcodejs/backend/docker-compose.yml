@@ -1,0 +1,177 @@
+# Local development and test infrastructure (_standards/tooling.md §8.4).
+# Services only: the application runs outside of here (`pnpm dev` in the backend and the frontend).
+# Project-specific ports, all on loopback, so as not to collide with another
+# project on the same machine. The self-hosted installation uses `docker-compose.oficial.yml`
+# at the root (docs/DECISIONS.md #13).
+#
+#   docker compose -f backend/docker-compose.yml up -d                      # dev and e2e
+#   docker compose -f backend/docker-compose.yml --profile import up -d     # import suite
+name: lowcodejs
+
+# Mongo as a single-node replica set, for every Mongo the application writes to:
+# chained writes run in a transaction, and multi-document transactions require a
+# replica set (_doc-lib/mongodb.md#crud/transactions). With a root user the
+# replica set requires `--keyFile` (internal authentication); the key is born on
+# the first boot, in the config volume. The healthcheck initiates the replica set
+# the first time (idempotent: afterwards `rs.status()` already answers) and only becomes
+# healthy with the node as primary. The URL carries `directConnection=true`: with the
+# port published on the host, the member name does not resolve outside the container
+# (_doc-lib/mongodb.md#connect/connection-targets).
+x-mongo-replica-set: &mongo-replica-set
+  entrypoint:
+    - bash
+    - -c
+    - |
+      test -f /data/configdb/keyfile || head -c 756 /dev/urandom | base64 > /data/configdb/keyfile
+      chmod 400 /data/configdb/keyfile
+      chown 999:999 /data/configdb/keyfile
+      exec docker-entrypoint.sh mongod --replSet rs0 --bind_ip_all --keyFile /data/configdb/keyfile
+  healthcheck:
+    test:
+      - CMD-SHELL
+      - >-
+        mongosh --quiet -u "$$MONGO_INITDB_ROOT_USERNAME" -p "$$MONGO_INITDB_ROOT_PASSWORD"
+        --authenticationDatabase admin --eval
+        "try { rs.status() } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: os.hostname() + ':27017' }] }) }; db.hello().isWritablePrimary"
+        | grep -q true
+    interval: 5s
+    timeout: 10s
+    retries: 12
+    start_period: 30s
+
+services:
+  mongo:
+    <<: *mongo-replica-set
+    # Pinned to 8.2: the 8.0.x patches of the moving `8` tag do not start on
+    # Linux kernel 6.19 or newer (SERVER-121912).
+    image: mongo:8.2
+    container_name: lowcodejs-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${DB_USERNAME:-lowcodejs}
+      MONGO_INITDB_ROOT_PASSWORD: ${DB_PASSWORD:-lowcodejs}
+    volumes:
+      - lowcodejs-mongo:/data/db
+      - lowcodejs-mongo-config:/data/configdb
+    ports:
+      - '127.0.0.1:27117:27017'
+
+  # With a password, as in the official compose; the default is only for dev and tests, and it is the one
+  # `.env.example` and `backend/.env.test` put in `REDIS_URL`.
+  redis:
+    image: redis:7-alpine
+    container_name: lowcodejs-redis
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-lowcodejs}
+      REDISCLI_AUTH: ${REDIS_PASSWORD:-lowcodejs}
+    command:
+      ['sh', '-c', 'exec redis-server --requirepass "$$REDIS_PASSWORD"']
+    volumes:
+      - lowcodejs-redis:/data
+    ports:
+      - '127.0.0.1:6479:6379'
+    healthcheck:
+      test: ['CMD-SHELL', 'redis-cli ping | grep -q PONG']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Data tables database when the Setup Wizard chooses Postgres. The
+  # system (users, tables, settings) stays on Mongo.
+  postgres:
+    image: postgres:16-alpine
+    container_name: lowcodejs-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DATA_POSTGRES_USER:-lowcodejs}
+      POSTGRES_PASSWORD: ${DATA_POSTGRES_PASSWORD:-lowcodejs}
+      POSTGRES_DB: ${DATA_POSTGRES_DB:-lowcodejs_data}
+    volumes:
+      - lowcodejs-postgres:/var/lib/postgresql/data
+    ports:
+      - '127.0.0.1:5532:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DATA_POSTGRES_USER:-lowcodejs} -d ${DATA_POSTGRES_DB:-lowcodejs_data}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Test MinIO, built from source (infra/minio/Dockerfile). Never
+  # production: the production storage is AWS S3 or Cloudflare R2 (DECISIONS #11).
+  minio:
+    build: ./infra/minio
+    image: lowcodejs-minio-test:2025-10-15
+    container_name: lowcodejs-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-lowcodejs-root}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-lowcodejs-root-secret}
+      MINIO_API_CORS_ALLOW_ORIGIN: ${APP_CLIENT_URL:-http://localhost:5173}
+      # An abandoned multipart goes away by itself.
+      MINIO_API_STALE_UPLOADS_EXPIRY: 24h
+      MINIO_API_STALE_UPLOADS_CLEANUP_INTERVAL: 6h
+    volumes:
+      - lowcodejs-minio:/data
+    ports:
+      - '127.0.0.1:9100:9000'
+      - '127.0.0.1:9101:9001'
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:9000/minio/health/live']
+      interval: 5s
+      retries: 10
+
+  minio-setup:
+    image: lowcodejs-minio-test:2025-10-15
+    container_name: lowcodejs-minio-setup
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: ['/bin/sh', '/setup/minio-setup.sh']
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-lowcodejs-root}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-lowcodejs-root-secret}
+      S3_BUCKET: ${S3_BUCKET:-lowcodejs-test}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-lowcodejs-app}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-lowcodejs-app-secret}
+    volumes:
+      - ./infra/minio:/setup:ro
+
+  # installation-import suite: two disposable installations, without volumes.
+  # mongo-source is the LEGACY one (read-only through the `importer` user the seed creates);
+  # mongo-target is the import target.
+  mongo-source:
+    profiles: ['import']
+    image: mongo:8.2
+    container_name: lowcodejs-import-source
+    restart: 'no'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+    ports:
+      - '127.0.0.1:27018:27017'
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.runCommand('ping')"]
+      interval: 5s
+      retries: 10
+
+  # Replica set like `mongo`: the import writes through the application, with transactions.
+  mongo-target:
+    <<: *mongo-replica-set
+    profiles: ['import']
+    image: mongo:8.2
+    container_name: lowcodejs-import-target
+    restart: 'no'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: lowcodejs
+      MONGO_INITDB_ROOT_PASSWORD: lowcodejs
+    ports:
+      - '127.0.0.1:27019:27017'
+
+volumes:
+  lowcodejs-mongo:
+  lowcodejs-mongo-config:
+  lowcodejs-redis:
+  lowcodejs-postgres:
+  lowcodejs-minio:

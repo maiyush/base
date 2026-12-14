@@ -1,0 +1,10 @@
+{
+  "group_not_found": "Grupo de metadados não encontrado",
+  "group_exists": "Já existe um grupo com esse nome",
+  "field_not_found": "Campo de metadados não encontrado",
+  "field_type_not_allowed": "Tipo de campo não permitido em metadados de usuário",
+  "field_exists": "Já existe um campo com esse nome no grupo",
+  "field_options_invalid": "Informe as opções, sem rótulos repetidos",
+  "field_rule_not_allowed": "Regra de validação não permitida em metadados de usuário",
+  "field_rule_not_allowed_detail": "Regras de valor único não valem em metadados de usuário"
+}

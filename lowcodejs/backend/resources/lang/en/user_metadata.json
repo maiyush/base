@@ -1,0 +1,10 @@
+{
+  "group_not_found": "Metadata group not found",
+  "group_exists": "A group with this name already exists",
+  "field_not_found": "Metadata field not found",
+  "field_type_not_allowed": "Field type not allowed in user metadata",
+  "field_exists": "A field with this name already exists in the group",
+  "field_options_invalid": "Enter the options, with no repeated labels",
+  "field_rule_not_allowed": "Validation rule not allowed in user metadata",
+  "field_rule_not_allowed_detail": "Unique-value rules do not apply to user metadata"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "lowcodejs",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.0.0",
+      "onFail": "download"
+    }
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.3",
+    "@commitlint/config-conventional": "^21.2.3",
+    "husky": "^9.1.7"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "make:extension": "node backend/scripts/make-extension.mjs",
+    "dev": "pnpm --filter ./shared build && pnpm --parallel --filter \"{./backend}...\" --filter \"{./frontend}...\" dev",
+    "build": "pnpm --filter \"{./backend}...\" --filter \"{./frontend}...\" build",
+    "check": "pnpm --filter ./shared build && pnpm --filter \"{./backend}...\" --filter \"{./frontend}...\" check",
+    "typecheck": "pnpm --filter ./shared build && pnpm --filter \"{./backend}...\" --filter \"{./frontend}...\" typecheck",
+    "test:unit": "pnpm --filter ./shared build && pnpm --filter \"{./backend}...\" --filter \"{./frontend}...\" test:unit",
+    "test:changed": "pnpm --filter ./shared build && pnpm --filter ./shared --filter ./backend --filter ./frontend test:changed",
+    "test:e2e:backend": "pnpm --filter ./shared build && pnpm --filter ./backend test:e2e",
+    "env:migrate": "node backend/scripts/env-migrate.mjs"
+  }
+}

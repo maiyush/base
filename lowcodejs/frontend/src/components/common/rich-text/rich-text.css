@@ -1,0 +1,32 @@
+/*
+ * Token colors for the lowlight (highlight.js class names) spans that the
+ * code block renderer emits, in the editor and in the reader. Theme tokens
+ * only, so light and dark both follow the project palette.
+ */
+.hljs-comment,
+.hljs-quote {
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-type,
+.hljs-literal {
+  color: var(--primary);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-attr,
+.hljs-symbol {
+  color: var(--destructive);
+}
+
+.hljs-number,
+.hljs-title,
+.hljs-section,
+.hljs-name {
+  font-weight: 600;
+}

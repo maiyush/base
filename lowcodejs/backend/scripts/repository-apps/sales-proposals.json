@@ -1,0 +1,220 @@
+{
+  "id": "sales-proposals",
+  "name": "Propostas Comerciais",
+  "prefix": "Propostas",
+  "description": "Da minuta ao aceite: propostas em quadro por estágio, com itens, validade e o motivo de cada perda.",
+  "category": "Vendas",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Clientes",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Documento",
+          "type": "TEXT_SHORT",
+          "format": "CNPJ"
+        },
+        {
+          "name": "Contato",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "E-mail",
+          "type": "TEXT_SHORT",
+          "format": "EMAIL"
+        },
+        {
+          "name": "Telefone",
+          "type": "TEXT_SHORT",
+          "format": "PHONE"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Indústria Delta",
+          "Documento": "50.505.505/0001-86",
+          "Contato": "Marina Souza",
+          "E-mail": "marina@delta.ind.br"
+        },
+        {
+          "Nome": "Rede Farma",
+          "Documento": "60.606.606/0001-05",
+          "Contato": "Rogério Lima",
+          "E-mail": "rogerio@redefarma.com.br"
+        }
+      ]
+    },
+    {
+      "name": "Catálogo",
+      "fields": [
+        {
+          "name": "Descrição",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Código",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Preço de tabela",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Desconto máximo",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        }
+      ],
+      "rows": [
+        {
+          "Descrição": "Implantação da plataforma",
+          "Código": "IMP-01",
+          "Preço de tabela": "18000.00",
+          "Desconto máximo": "10.00"
+        },
+        {
+          "Descrição": "Treinamento de equipe",
+          "Código": "TRE-01",
+          "Preço de tabela": "4200.00",
+          "Desconto máximo": "15.00"
+        }
+      ]
+    },
+    {
+      "name": "Propostas",
+      "template": "KANBAN_TEMPLATE",
+      "style": "KANBAN",
+      "rows": [
+        {
+          "Título": "Indústria Delta — implantação",
+          "Lista": "Fazendo",
+          "Descrição": "Aguardando retorno da diretoria sobre o prazo.",
+          "Porcentagem concluída": "60",
+          "Cliente": "Indústria Delta"
+        },
+        {
+          "Título": "Rede Farma — treinamento",
+          "Lista": "A Fazer",
+          "Descrição": "Minuta a enviar até sexta.",
+          "Porcentagem concluída": "10",
+          "Cliente": "Rede Farma"
+        },
+        {
+          "Título": "Indústria Delta — expansão",
+          "Lista": "Feito",
+          "Descrição": "Assinada em 05/06.",
+          "Porcentagem concluída": "100",
+          "Cliente": "Indústria Delta"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Cliente",
+          "type": "RELATIONSHIP",
+          "table": "Clientes"
+        },
+        {
+          "name": "Motivo da perda",
+          "type": "RELATIONSHIP",
+          "table": "Motivos de Perda"
+        }
+      ]
+    },
+    {
+      "name": "Itens da Proposta",
+      "fields": [
+        {
+          "name": "Referência",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Quantidade",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Desconto aplicado",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Valor final",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Cliente",
+          "type": "RELATIONSHIP",
+          "table": "Clientes"
+        },
+        {
+          "name": "Item",
+          "type": "RELATIONSHIP",
+          "table": "Catálogo"
+        }
+      ],
+      "rows": [
+        {
+          "Referência": "PR-101-1",
+          "Quantidade": "1",
+          "Desconto aplicado": "5.00",
+          "Valor final": "17100.00",
+          "Cliente": "Indústria Delta",
+          "Item": "Implantação da plataforma"
+        },
+        {
+          "Referência": "PR-102-1",
+          "Quantidade": "2",
+          "Desconto aplicado": "0.00",
+          "Valor final": "8400.00",
+          "Cliente": "Rede Farma",
+          "Item": "Treinamento de equipe"
+        }
+      ]
+    },
+    {
+      "name": "Motivos de Perda",
+      "fields": [
+        {
+          "name": "Motivo",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Categoria",
+          "type": "DROPDOWN",
+          "options": [
+            "Preço",
+            "Prazo",
+            "Concorrência",
+            "Sem orçamento",
+            "Sem retorno"
+          ]
+        },
+        {
+          "name": "Detalhe",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "Motivo": "Proposta acima do orçamento aprovado",
+          "Categoria": "Preço"
+        },
+        {
+          "Motivo": "Cliente escolheu concorrente",
+          "Categoria": "Concorrência"
+        }
+      ]
+    }
+  ]
+}

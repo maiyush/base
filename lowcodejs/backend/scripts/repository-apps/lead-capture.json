@@ -1,0 +1,259 @@
+{
+  "id": "lead-capture",
+  "name": "Captação de Leads",
+  "prefix": "Leads",
+  "description": "Leads por origem em funil de qualificação, com pontuação, cadência de contato e motivo de descarte.",
+  "category": "Marketing",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Origens",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Tipo",
+          "type": "DROPDOWN",
+          "options": [
+            "Inbound",
+            "Outbound",
+            "Indicação",
+            "Evento",
+            "Parceiro"
+          ]
+        },
+        {
+          "name": "Custo por lead",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Formulário do site",
+          "Tipo": "Inbound",
+          "Custo por lead": "42.00"
+        },
+        {
+          "Nome": "Lista fria",
+          "Tipo": "Outbound",
+          "Custo por lead": "8.00"
+        },
+        {
+          "Nome": "Indicação de cliente",
+          "Tipo": "Indicação",
+          "Custo por lead": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "Critérios de Pontuação",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Peso",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Regra",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Porte da empresa acima de 50 funcionários",
+          "Peso": "20"
+        },
+        {
+          "Nome": "Cargo de decisão",
+          "Peso": "30"
+        },
+        {
+          "Nome": "Abriu três e-mails da sequência",
+          "Peso": "10"
+        }
+      ]
+    },
+    {
+      "name": "Motivos de Descarte",
+      "fields": [
+        {
+          "name": "Motivo",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Categoria",
+          "type": "DROPDOWN",
+          "options": [
+            "Fora do perfil",
+            "Sem orçamento",
+            "Sem resposta",
+            "Concorrente",
+            "Momento errado"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "Motivo": "Empresa fora do porte atendido",
+          "Categoria": "Fora do perfil"
+        },
+        {
+          "Motivo": "Não respondeu à cadência completa",
+          "Categoria": "Sem resposta"
+        }
+      ]
+    },
+    {
+      "name": "Leads",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Empresa",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "E-mail",
+          "type": "TEXT_SHORT",
+          "format": "EMAIL"
+        },
+        {
+          "name": "Telefone",
+          "type": "TEXT_SHORT",
+          "format": "PHONE"
+        },
+        {
+          "name": "Cargo",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Pontuação",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Origem",
+          "type": "RELATIONSHIP",
+          "table": "Origens"
+        },
+        {
+          "name": "Dono",
+          "type": "USER"
+        },
+        {
+          "name": "Motivo do descarte",
+          "type": "RELATIONSHIP",
+          "table": "Motivos de Descarte"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Larissa Monteiro",
+          "Empresa": "Distribuidora Sol",
+          "E-mail": "larissa@distribuidorasol.com.br",
+          "Cargo": "Diretora de operações",
+          "Pontuação": "50",
+          "Origem": "Formulário do site"
+        },
+        {
+          "Nome": "Fábio Coutinho",
+          "Empresa": "Oficina Rota 3",
+          "E-mail": "fabio@rota3.com.br",
+          "Cargo": "Proprietário",
+          "Pontuação": "30",
+          "Origem": "Indicação de cliente"
+        }
+      ]
+    },
+    {
+      "name": "Qualificação",
+      "template": "KANBAN_TEMPLATE",
+      "style": "KANBAN",
+      "rows": [
+        {
+          "Título": "Larissa Monteiro — Distribuidora Sol",
+          "Lista": "Fazendo",
+          "Descrição": "Reunião de diagnóstico marcada para 08/07.",
+          "Porcentagem concluída": "55",
+          "Lead": "Larissa Monteiro"
+        },
+        {
+          "Título": "Fábio Coutinho — Oficina Rota 3",
+          "Lista": "A Fazer",
+          "Descrição": "Primeiro contato pendente.",
+          "Porcentagem concluída": "0",
+          "Lead": "Fábio Coutinho"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Lead",
+          "type": "RELATIONSHIP",
+          "table": "Leads"
+        }
+      ]
+    },
+    {
+      "name": "Contatos Realizados",
+      "fields": [
+        {
+          "name": "Assunto",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Canal",
+          "type": "DROPDOWN",
+          "options": [
+            "E-mail",
+            "Telefone",
+            "WhatsApp",
+            "LinkedIn"
+          ]
+        },
+        {
+          "name": "Retorno",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Lead",
+          "type": "RELATIONSHIP",
+          "table": "Leads"
+        },
+        {
+          "name": "Responsável",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Assunto": "Primeiro e-mail da cadência",
+          "Data": "25/06/2026",
+          "Canal": "E-mail",
+          "Retorno": "Respondeu pedindo material comparativo.",
+          "Lead": "Larissa Monteiro"
+        }
+      ]
+    }
+  ]
+}

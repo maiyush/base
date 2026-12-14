@@ -1,0 +1,15 @@
+{
+  "id": "installation-import",
+  "type": "TOOL",
+  "name": "Importar de Outra Instalação",
+  "description": "Conecta em uma instalação LowCodeJS de origem em modo somente leitura, lê as tabelas e campos dela e permite parear com as tabelas do destino para trazer estrutura e dados.",
+  "version": "1.0.0",
+  "author": "LowcodeJS",
+  "icon": "PlugsConnectedIcon",
+  "tool": {
+    "submenu": "tables"
+  },
+  "requires": {
+    "lowcodejs": ">=1.0.0"
+  }
+}

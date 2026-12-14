@@ -1,0 +1,17 @@
+{
+  "id": "elegant-luxury",
+  "name": "Luxo elegante",
+  "version": "1.0.0",
+  "author": "tweakcn (Apache-2.0)",
+  "description": "Vinho e dourado sobre creme, ar refinado.",
+  "preview": "preview.webp",
+  "fonts": [],
+  "supports": {
+    "darkMode": true
+  },
+  "customizable": [
+    "primary",
+    "radius",
+    "fontSans"
+  ]
+}

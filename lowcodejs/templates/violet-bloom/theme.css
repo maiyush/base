@@ -1,0 +1,107 @@
+/* Template violet-bloom: preset "violet-bloom" do tweakcn (github.com/jnsahaj/tweakcn, Apache-2.0),
+   com fonte de sistema e os tokens extras derivados (templates/README.md, "Origem"). */
+:root[data-template="violet-bloom"] {
+  /* Scrollbar, date picker e demais controles nativos seguem o tema. */
+  color-scheme: light;
+  --radius: 1.4rem;
+  /* Stacks de sistema. O @theme inline mapeia --font-sans/--font-mono para
+     estes tokens; sem eles as utilities font-sans/font-mono/font-heading
+     resolvem vazio. */
+  --font-geist-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --font-geist-mono:
+    source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  --background: oklch(0.994 0 0);
+  --foreground: oklch(0 0 0);
+  --card: oklch(0.994 0 0);
+  --card-foreground: oklch(0 0 0);
+  --popover: oklch(0.991 0 0);
+  --popover-foreground: oklch(0 0 0);
+  --primary: oklch(0.539 0.271 286.75);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.954 0.006 255.48);
+  --secondary-foreground: oklch(0.134 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.439 0 0);
+  --accent: oklch(0.939 0.029 266.37);
+  /* Ajustado para AA: o original dava 4,27:1 sobre --accent; agora 4,65:1. */
+  --accent-foreground: oklch(0.525 0.19 259.48);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.93 0.009 286.22);
+  --input: oklch(0.94 0 0);
+  --ring: oklch(0 0 0);
+  --chart-1: oklch(0.746 0.148 156.45);
+  --chart-2: oklch(0.539 0.271 286.75);
+  --chart-3: oklch(0.734 0.176 50.55);
+  --chart-4: oklch(0.583 0.181 259.73);
+  --chart-5: oklch(0.559 0 0);
+  --sidebar: oklch(0.978 0.005 247.88);
+  --sidebar-foreground: oklch(0 0 0);
+  --sidebar-primary: oklch(0 0 0);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.94 0 0);
+  --sidebar-accent-foreground: oklch(0 0 0);
+  --sidebar-border: oklch(0.94 0 0);
+  --sidebar-ring: oklch(0 0 0);
+  --success: oklch(0.5 0.13 155);
+  --success-foreground: oklch(0.98 0.02 155);
+  --warning: oklch(0.78 0.14 78);
+  --warning-foreground: oklch(0.25 0.08 80);
+  --warning-text: oklch(0.25 0.08 80);
+  --info: oklch(0.539 0.271 286.75);
+  --info-foreground: oklch(1 0 0);
+  --link: oklch(0.539 0.271 286.75);
+  --surface-raised: oklch(0.994 0 0);
+  --surface-sunken: oklch(0.97 0 0);
+  --surface-invert: oklch(0 0 0);
+}
+
+:root[data-template="violet-bloom"].dark {
+  color-scheme: dark;
+  --background: oklch(0.222 0.006 271.14);
+  --foreground: oklch(0.955 0 0);
+  --card: oklch(0.257 0.008 274.65);
+  --card-foreground: oklch(0.955 0 0);
+  --popover: oklch(0.257 0.008 274.65);
+  --popover-foreground: oklch(0.955 0 0);
+  /* Ajustado para AA: o original dava 4,13:1 com --primary-foreground; agora 4,67:1. */
+  --primary: oklch(0.583 0.229 291.74);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.294 0.013 272.93);
+  --secondary-foreground: oklch(0.955 0 0);
+  --muted: oklch(0.294 0.013 272.93);
+  --muted-foreground: oklch(0.706 0 0);
+  --accent: oklch(0.279 0.037 260.03);
+  --accent-foreground: oklch(0.786 0.115 246.66);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(0.329 0.009 268.38);
+  --input: oklch(0.329 0.009 268.38);
+  --ring: oklch(0.613 0.229 291.74);
+  --chart-1: oklch(0.8 0.182 151.71);
+  --chart-2: oklch(0.613 0.229 291.74);
+  --chart-3: oklch(0.808 0.103 19.57);
+  --chart-4: oklch(0.669 0.157 260.11);
+  --chart-5: oklch(0.706 0 0);
+  --sidebar: oklch(0.201 0.004 286.04);
+  --sidebar-foreground: oklch(0.955 0 0);
+  /* Ajustado para AA: o original dava 4,13:1 com --sidebar-primary-foreground; agora 4,67:1. */
+  --sidebar-primary: oklch(0.583 0.229 291.74);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.294 0.013 272.93);
+  --sidebar-accent-foreground: oklch(0.74 0.16 291.74);
+  --sidebar-border: oklch(0.329 0.009 268.38);
+  --sidebar-ring: oklch(0.613 0.229 291.74);
+  --success: oklch(0.72 0.16 155);
+  --success-foreground: oklch(0.15 0.04 155);
+  --warning: oklch(0.82 0.14 78);
+  --warning-foreground: oklch(0.2 0.06 80);
+  --warning-text: oklch(0.82 0.14 78);
+  --info: oklch(0.583 0.229 291.74);
+  --info-foreground: oklch(1 0 0);
+  /* Ajustado para AA: o original dava 3,73:1 sobre --muted; agora 4,64:1. */
+  --link: oklch(0.708 0.229 291.74);
+  --surface-raised: oklch(0.257 0.008 274.65);
+  --surface-sunken: oklch(0.294 0.013 272.93);
+  --surface-invert: oklch(0.955 0 0);
+}

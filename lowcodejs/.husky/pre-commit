@@ -1,0 +1,27 @@
+# Por app, filtrado por pasta, com o alvo rapido (_standards/tooling.md §6): o
+# `check` e a suite unitaria so do app que o commit toca. O E2E fica no CI.
+# Mexer no `shared/` testa os dois consumidores, porque e o contrato deles; o
+# `build` do `shared/` vem antes, porque os apps importam o `dist/` dele.
+staged=$(git diff --cached --name-only)
+
+# O git exporta GIT_DIR para o hook; com ele, um `git` rodado dentro de um app
+# (o `git ls-files` do `pattern:check`) toma a pasta atual pela raiz do
+# repositorio e lista a raiz inteira como se fosse do app.
+unset GIT_DIR GIT_WORK_TREE
+
+touches() {
+  printf '%s\n' "$staged" | grep -q "^$1/"
+}
+
+if touches shared || touches backend || touches frontend; then
+  pnpm --filter ./shared build || exit 1
+fi
+if touches shared; then
+  pnpm --filter ./shared check && pnpm --filter ./shared test:unit || exit 1
+fi
+if touches backend || touches shared; then
+  pnpm --filter ./backend check && pnpm --filter ./backend test:unit || exit 1
+fi
+if touches frontend || touches shared; then
+  pnpm --filter ./frontend check && pnpm --filter ./frontend test:unit || exit 1
+fi

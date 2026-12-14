@@ -1,0 +1,196 @@
+{
+  "name": "low-code-js-api",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "imports": {
+    "#core/*": {
+      "development": "./app/core/*.ts",
+      "default": "./app/core/*.js"
+    },
+    "#domain/*": {
+      "development": "./app/domain/*.ts",
+      "default": "./app/domain/*.js"
+    },
+    "#features/*": {
+      "development": "./app/features/*.ts",
+      "default": "./app/features/*.js"
+    },
+    "#services/*": {
+      "development": "./app/services/*.ts",
+      "default": "./app/services/*.js"
+    },
+    "#repositories/*": {
+      "development": "./app/repositories/*.ts",
+      "default": "./app/repositories/*.js"
+    },
+    "#models/*": {
+      "development": "./app/models/*.ts",
+      "default": "./app/models/*.js"
+    },
+    "#policies/*": {
+      "development": "./app/policies/*.ts",
+      "default": "./app/policies/*.js"
+    },
+    "#middleware/*": {
+      "development": "./app/middleware/*.ts",
+      "default": "./app/middleware/*.js"
+    },
+    "#hooks/*": {
+      "development": "./app/hooks/*.ts",
+      "default": "./app/hooks/*.js"
+    },
+    "#extensions/*": {
+      "development": "./app/extensions/*.ts",
+      "default": "./app/extensions/*.js"
+    },
+    "#exceptions/*": {
+      "development": "./app/exceptions/*.ts",
+      "default": "./app/exceptions/*.js"
+    },
+    "#start/*": {
+      "development": "./start/*.ts",
+      "default": "./start/*.js"
+    },
+    "#config/*": {
+      "development": "./config/*.ts",
+      "default": "./config/*.js"
+    },
+    "#database/*": {
+      "development": "./database/*.ts",
+      "default": "./database/*.js"
+    },
+    "#bin/*": {
+      "development": "./bin/*.ts",
+      "default": "./bin/*.js"
+    },
+    "#tests/*": {
+      "development": "./tests/*.ts",
+      "default": "./tests/*.js"
+    },
+    "#scripts/*": {
+      "development": "./scripts/*.ts",
+      "default": "./scripts/*.js"
+    }
+  },
+  "scripts": {
+    "dev": "NODE_ENV=development node --no-node-snapshot --conditions=development --import @swc-node/register/esm-register --watch bin/server.ts",
+    "start": "node --no-node-snapshot build/bin/server.js",
+    "build": "tsc --noEmit && tsup",
+    "seed": "NODE_ENV=development node --conditions=development --import @swc-node/register/esm-register database/seeders/main.ts",
+    "seed:test-users": "NODE_ENV=development node --conditions=development --import @swc-node/register/esm-register database/seeders/dev/seed-test-users.ts",
+    "seed:prod": "node build/database/seeders/main.js",
+    "storages:prune": "node --conditions=development --import @swc-node/register/esm-register commands/storages-prune.command.ts",
+    "postgres:sync": "node --conditions=development --import @swc-node/register/esm-register database/postgres/sync-data-schema.ts",
+    "test": "vitest run --config vitest.e2e.config.ts --project e2e --project e2e-isolated",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "test:changed": "vitest run --config vitest.unit.config.ts --changed origin/develop && vitest run --config vitest.e2e.config.ts --project e2e --project e2e-isolated --changed origin/develop",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts --project e2e --project e2e-isolated",
+    "test:e2e:postgres": "TEST_DATA_DRIVER=postgres vitest run --config vitest.e2e.config.ts --project e2e --project e2e-isolated",
+    "test:e2e:watch": "vitest --config vitest.e2e.config.ts --project e2e --project e2e-isolated",
+    "test:import:seed": "node --conditions=development --import @swc-node/register/esm-register app/extensions/core/tools/installation-import/test/seed-legacy-source.ts",
+    "test:import": "vitest run --config vitest.e2e.config.ts --project import",
+    "test:coverage": "vitest run --config vitest.e2e.config.ts --project e2e --project e2e-isolated --coverage",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "check": "pnpm lint && pnpm typecheck && prettier --check . && pnpm openapi:check && pnpm openapi:verify && pnpm pattern:check && pnpm depcruise && pnpm authz:check && pnpm test:unit",
+    "check:guards": "pnpm di:check && pnpm scope:check",
+    "di:check": "node --conditions=development --import @swc-node/register/esm-register scripts/di-check.ts",
+    "scope:check": "node --conditions=development --import @swc-node/register/esm-register scripts/scope-check.ts",
+    "openapi:generate": "node --conditions=development --import @swc-node/register/esm-register scripts/openapi/generate.ts",
+    "openapi:check": "node --conditions=development --import @swc-node/register/esm-register scripts/openapi/generate.ts --check --strict",
+    "openapi:verify": "node --conditions=development --import @swc-node/register/esm-register scripts/openapi/verify.ts",
+    "authz:check": "node --conditions=development --import @swc-node/register/esm-register scripts/authz-check.ts",
+    "pattern:check": "node --conditions=development --import @swc-node/register/esm-register scripts/pattern-check.ts",
+    "depcruise": "depcruise app --config scripts/depcruise.config.ts --ignore-known"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@eslint/js": "^10.0.1",
+    "@swc-node/register": "^1.12.1",
+    "@swc/core": "^1.16.18",
+    "@types/ejs": "^3.1.5",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^26.6.5",
+    "@types/pg": "^8.23.1",
+    "@types/superagent": "^8.1.11",
+    "@types/supertest": "^7.2.1",
+    "@types/ws": "^8.18.2",
+    "@vitest/coverage-v8": "^5.0.4",
+    "@vitest/eslint-plugin": "^1.6.27",
+    "dependency-cruiser": "^18.6.0",
+    "esbuild-fix-imports-plugin": "^1.0.23",
+    "eslint": "^10.13.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-import-x": "^4.17.1",
+    "fast-json-stringify": "^7.1.0",
+    "globals": "^17.13.0",
+    "moddle": "^8.2.1",
+    "prettier": "^3.9.10",
+    "supertest": "^7.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.2",
+    "unplugin-swc": "^2.0.0",
+    "vite": "^8.3.4",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^5.0.4"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1152.0",
+    "@aws-sdk/s3-request-presigner": "^3.1152.0",
+    "@fastify/cookie": "^11.1.3",
+    "@fastify/cors": "^11.3.1",
+    "@fastify/helmet": "^13.2.0",
+    "@fastify/jwt": "^10.2.5",
+    "@fastify/mongodb": "^10.0.2",
+    "@fastify/multipart": "^10.1.3",
+    "@fastify/postgres": "^6.1.1",
+    "@fastify/rate-limit": "^11.2.1",
+    "@fastify/swagger": "^9.9.2",
+    "@json2csv/formatters": "^7.0.8",
+    "@json2csv/node": "^7.0.8",
+    "@lowcodejs/shared": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "@scalar/fastify-api-reference": "^1.75.0",
+    "bcryptjs": "^3.0.3",
+    "bpmn-moddle": "^10.3.1",
+    "bullmq": "^6.3.16",
+    "csv-parser": "^3.2.1",
+    "dmn-moddle": "^12.2.1",
+    "dotenv": "^18.0.8",
+    "ejs": "^7.0.1",
+    "exceljs": "^4.4.0",
+    "fastify": "^5.12.7",
+    "fastify-decorators": "^3.16.1",
+    "fastify-plugin": "^6.0.1",
+    "fastify-type-provider-zod": "^7.0.0",
+    "file-type": "^22.2.0",
+    "glob": "^13.0.6",
+    "happy-dom": "^21.0.4",
+    "ioredis": "^6.0.0",
+    "isolated-vm": "^6.2.0",
+    "js-yaml": "^5.5.0",
+    "jszip": "^3.10.2",
+    "luxon": "^3.7.2",
+    "mongodb": "^7.7.0",
+    "nodemailer": "^10.1.2",
+    "pdf-parse": "^2.4.5",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "reflect-metadata": "^0.2.2",
+    "sharp": "^0.35.5",
+    "slugify": "^1.6.9",
+    "socket.io": "^4.8.4",
+    "turndown": "^7.2.4",
+    "undici": "^8.12.2",
+    "zod": "4.6.7"
+  }
+}

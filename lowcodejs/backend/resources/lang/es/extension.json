@@ -1,0 +1,16 @@
+{
+  "unavailable": "Extensión no disponible: el manifiesto no se encontró en el arranque actual",
+  "has_table_binding": "Extensión vinculada a tablas: desvincula el alcance antes de desactivarla",
+  "table_scope_plugins_only": "El alcance por tabla solo se aplica a plugins",
+  "table_scope_all_not_supported": "Este plugin debe vincularse a tablas específicas",
+  "table_settings_plugins_only": "La configuración de tablas solo se aplica a plugins",
+  "bulk_settings_guard_only": "La configuración por lotes solo la admiten los plugins row-access-guard",
+  "not_found": "Extensión no encontrada",
+  "guard_not_registered": "Plugin row-access-guard no registrado",
+  "bulk_configure_table_settings_error": "Error al configurar los settings por lotes",
+  "scope_table_not_found": "Alguna de las tablas del alcance no existe",
+  "configure_table_scope_error": "Error al configurar el alcance de tablas",
+  "toggle_extension_error": "Error al cambiar el estado de la extensión",
+  "field_error_pick_tables": "Elige las tablas una a una",
+  "field_error_tables_of_workspace": "Elige tablas de este entorno"
+}

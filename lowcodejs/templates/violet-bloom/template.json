@@ -1,0 +1,17 @@
+{
+  "id": "violet-bloom",
+  "name": "Violeta",
+  "version": "1.0.0",
+  "author": "tweakcn (Apache-2.0)",
+  "description": "Violeta vibrante com cantos bem arredondados.",
+  "preview": "preview.webp",
+  "fonts": [],
+  "supports": {
+    "darkMode": true
+  },
+  "customizable": [
+    "primary",
+    "radius",
+    "fontSans"
+  ]
+}

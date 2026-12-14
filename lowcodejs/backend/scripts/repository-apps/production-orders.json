@@ -1,0 +1,187 @@
+{
+  "id": "production-orders",
+  "name": "Ordens de Produção",
+  "prefix": "Produção",
+  "description": "Chão de fábrica em quadro: ficha técnica, apontamento por etapa e o refugo de cada ordem.",
+  "category": "Cadeia de Suprimentos",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Produtos",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Código",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Unidade",
+          "type": "DROPDOWN",
+          "options": [
+            "Unidade",
+            "Caixa",
+            "Quilo",
+            "Metro"
+          ]
+        },
+        {
+          "name": "Tempo padrão em horas",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Cadeira modelo Aurora",
+          "Código": "PRD-A1",
+          "Unidade": "Unidade",
+          "Tempo padrão em horas": "2.5"
+        },
+        {
+          "Nome": "Mesa modelo Prisma",
+          "Código": "PRD-P2",
+          "Unidade": "Unidade",
+          "Tempo padrão em horas": "4.0"
+        }
+      ]
+    },
+    {
+      "name": "Componentes",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Código",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Quantidade por unidade",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Produto",
+          "type": "RELATIONSHIP",
+          "table": "Produtos"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Tubo de aço 30mm",
+          "Código": "CMP-01",
+          "Quantidade por unidade": "4",
+          "Produto": "Cadeira modelo Aurora"
+        },
+        {
+          "Nome": "Tampo MDF 18mm",
+          "Código": "CMP-02",
+          "Quantidade por unidade": "1",
+          "Produto": "Mesa modelo Prisma"
+        }
+      ]
+    },
+    {
+      "name": "Ordens",
+      "template": "KANBAN_TEMPLATE",
+      "style": "KANBAN",
+      "rows": [
+        {
+          "Título": "OP-3301 — 120 cadeiras Aurora",
+          "Lista": "Fazendo",
+          "Descrição": "Solda concluída, aguardando pintura.",
+          "Porcentagem concluída": "55",
+          "Produto": "Cadeira modelo Aurora"
+        },
+        {
+          "Título": "OP-3302 — 40 mesas Prisma",
+          "Lista": "A Fazer",
+          "Descrição": "Material reservado no almoxarifado.",
+          "Porcentagem concluída": "0",
+          "Produto": "Mesa modelo Prisma"
+        },
+        {
+          "Título": "OP-3298 — 80 cadeiras Aurora",
+          "Lista": "Feito",
+          "Descrição": "Expedida em 14/06.",
+          "Porcentagem concluída": "100",
+          "Produto": "Cadeira modelo Aurora"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Produto",
+          "type": "RELATIONSHIP",
+          "table": "Produtos"
+        }
+      ]
+    },
+    {
+      "name": "Apontamentos",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Etapa",
+          "type": "DROPDOWN",
+          "options": [
+            "Corte",
+            "Solda",
+            "Pintura",
+            "Montagem",
+            "Embalagem"
+          ]
+        },
+        {
+          "name": "Início",
+          "type": "DATE",
+          "format": "DD_MM_YYYY_HH_MM_SS"
+        },
+        {
+          "name": "Término",
+          "type": "DATE",
+          "format": "DD_MM_YYYY_HH_MM_SS"
+        },
+        {
+          "name": "Quantidade boa",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Refugo",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Produto",
+          "type": "RELATIONSHIP",
+          "table": "Produtos"
+        },
+        {
+          "name": "Operador",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "AP-3301-SOL",
+          "Etapa": "Solda",
+          "Início": "22/06/2026 07:00:00",
+          "Término": "22/06/2026 15:30:00",
+          "Quantidade boa": "118",
+          "Refugo": "2",
+          "Produto": "Cadeira modelo Aurora"
+        }
+      ]
+    }
+  ]
+}

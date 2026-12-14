@@ -1,0 +1,162 @@
+{
+  "id": "expense-reimbursement",
+  "name": "Reembolso de Despesas",
+  "prefix": "Despesas",
+  "description": "Solicitação de reembolso em quadro: o colaborador lança, a liderança aprova e o financeiro paga.",
+  "category": "Financeiro",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Centros de Custo",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Código",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Responsável",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Comercial",
+          "Código": "COM"
+        },
+        {
+          "Nome": "Operações",
+          "Código": "OPE"
+        },
+        {
+          "Nome": "Diretoria",
+          "Código": "DIR"
+        }
+      ]
+    },
+    {
+      "name": "Políticas",
+      "fields": [
+        {
+          "name": "Título",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Regra",
+          "type": "TEXT_LONG",
+          "format": "RICH_TEXT"
+        },
+        {
+          "name": "Teto por lançamento",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        }
+      ],
+      "rows": [
+        {
+          "Título": "Alimentação em viagem",
+          "Teto por lançamento": "90.00"
+        },
+        {
+          "Título": "Deslocamento urbano",
+          "Teto por lançamento": "60.00"
+        }
+      ]
+    },
+    {
+      "name": "Solicitações",
+      "template": "KANBAN_TEMPLATE",
+      "style": "KANBAN",
+      "rows": [
+        {
+          "Título": "Táxi para reunião com cliente",
+          "Lista": "A Fazer",
+          "Descrição": "Ida e volta ao escritório do cliente em 12/06.",
+          "Porcentagem concluída": "0",
+          "Centro de custo": "Comercial"
+        },
+        {
+          "Título": "Almoço de prospecção",
+          "Lista": "Fazendo",
+          "Descrição": "Aguardando anexo da nota fiscal.",
+          "Porcentagem concluída": "50",
+          "Centro de custo": "Comercial"
+        },
+        {
+          "Título": "Hospedagem — feira do setor",
+          "Lista": "Feito",
+          "Descrição": "Reembolsado na folha de junho.",
+          "Porcentagem concluída": "100",
+          "Centro de custo": "Operações"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Centro de custo",
+          "type": "RELATIONSHIP",
+          "table": "Centros de Custo"
+        }
+      ]
+    },
+    {
+      "name": "Comprovantes",
+      "fields": [
+        {
+          "name": "Descrição",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Valor",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Anexo",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Centro de custo",
+          "type": "RELATIONSHIP",
+          "table": "Centros de Custo"
+        },
+        {
+          "name": "Política",
+          "type": "RELATIONSHIP",
+          "table": "Políticas"
+        },
+        {
+          "name": "Solicitante",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Descrição": "Corrida de aplicativo",
+          "Data": "12/06/2026",
+          "Valor": "48.90",
+          "Centro de custo": "Comercial",
+          "Política": "Deslocamento urbano"
+        },
+        {
+          "Descrição": "Refeição com prospect",
+          "Data": "18/06/2026",
+          "Valor": "87.50",
+          "Centro de custo": "Comercial",
+          "Política": "Alimentação em viagem"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "caffeine",
+  "name": "Café",
+  "version": "1.0.0",
+  "author": "tweakcn (Apache-2.0)",
+  "description": "Marrom de café sobre neutros quentes, sóbrio e acolhedor.",
+  "preview": "preview.webp",
+  "fonts": [],
+  "supports": {
+    "darkMode": true
+  },
+  "customizable": [
+    "primary",
+    "radius",
+    "fontSans"
+  ]
+}

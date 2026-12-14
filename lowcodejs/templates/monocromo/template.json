@@ -1,0 +1,17 @@
+{
+  "id": "monocromo",
+  "name": "Monocromo",
+  "version": "1.0.0",
+  "author": "tweakcn (Apache-2.0)",
+  "description": "Preto e branco puros, alto contraste e nenhuma cor de marca.",
+  "preview": "preview.webp",
+  "fonts": [],
+  "supports": {
+    "darkMode": true
+  },
+  "customizable": [
+    "primary",
+    "radius",
+    "fontSans"
+  ]
+}

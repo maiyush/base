@@ -1,0 +1,265 @@
+{
+  "id": "helpdesk",
+  "name": "Helpdesk e Chamados",
+  "prefix": "Helpdesk",
+  "description": "Central de chamados com fila por categoria, prazo de atendimento e a pesquisa de satisfação.",
+  "category": "Serviços",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Categorias",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Prioridade padrão",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Baixa",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Normal",
+              "color": "#3b82f6"
+            },
+            {
+              "label": "Alta",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Crítica",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Prazo em horas",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Equipe responsável",
+          "type": "TEXT_SHORT"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Acesso e senha",
+          "Prioridade padrão": "Normal",
+          "Prazo em horas": "8",
+          "Equipe responsável": "Suporte N1"
+        },
+        {
+          "Nome": "Falha de sistema",
+          "Prioridade padrão": "Crítica",
+          "Prazo em horas": "2",
+          "Equipe responsável": "Suporte N2"
+        },
+        {
+          "Nome": "Solicitação de melhoria",
+          "Prioridade padrão": "Baixa",
+          "Prazo em horas": "72",
+          "Equipe responsável": "Produto"
+        }
+      ]
+    },
+    {
+      "name": "Solicitantes",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "E-mail",
+          "type": "TEXT_SHORT",
+          "format": "EMAIL"
+        },
+        {
+          "name": "Departamento",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Ramal",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Usuário",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Vanessa Lima",
+          "E-mail": "vanessa.lima@empresa.com.br",
+          "Departamento": "Comercial",
+          "Ramal": "4021"
+        },
+        {
+          "Nome": "Eduardo Braga",
+          "E-mail": "eduardo.braga@empresa.com.br",
+          "Departamento": "Financeiro",
+          "Ramal": "4055"
+        }
+      ]
+    },
+    {
+      "name": "Chamados",
+      "template": "KANBAN_TEMPLATE",
+      "style": "KANBAN",
+      "rows": [
+        {
+          "Título": "Não consigo acessar o portal",
+          "Lista": "A Fazer",
+          "Descrição": "Erro de senha inválida desde a manhã de hoje.",
+          "Porcentagem concluída": "0",
+          "Data de vencimento": "24/06/2026",
+          "Categoria": "Acesso e senha",
+          "Solicitante": "Vanessa Lima"
+        },
+        {
+          "Título": "Relatório de vendas não abre",
+          "Lista": "Fazendo",
+          "Descrição": "Timeout ao gerar o consolidado do mês.",
+          "Porcentagem concluída": "40",
+          "Data de vencimento": "23/06/2026",
+          "Categoria": "Falha de sistema",
+          "Solicitante": "Eduardo Braga"
+        },
+        {
+          "Título": "Instalar leitor de código de barras",
+          "Lista": "Feito",
+          "Descrição": "Instalado e testado na estação 12.",
+          "Porcentagem concluída": "100",
+          "Categoria": "Solicitação de melhoria",
+          "Solicitante": "Vanessa Lima"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Categoria",
+          "type": "RELATIONSHIP",
+          "table": "Categorias"
+        },
+        {
+          "name": "Solicitante",
+          "type": "RELATIONSHIP",
+          "table": "Solicitantes"
+        }
+      ]
+    },
+    {
+      "name": "Interações",
+      "fields": [
+        {
+          "name": "Assunto",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY_HH_MM_SS"
+        },
+        {
+          "name": "Canal",
+          "type": "DROPDOWN",
+          "options": [
+            "Portal",
+            "E-mail",
+            "Telefone",
+            "Presencial"
+          ]
+        },
+        {
+          "name": "Mensagem",
+          "type": "TEXT_LONG",
+          "format": "RICH_TEXT"
+        },
+        {
+          "name": "Interna",
+          "type": "DROPDOWN",
+          "options": [
+            "Sim",
+            "Não"
+          ]
+        },
+        {
+          "name": "Solicitante",
+          "type": "RELATIONSHIP",
+          "table": "Solicitantes"
+        },
+        {
+          "name": "Atendente",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Assunto": "Primeiro contato",
+          "Data": "23/06/2026 09:15:00",
+          "Canal": "Portal",
+          "Interna": "Não",
+          "Solicitante": "Vanessa Lima"
+        },
+        {
+          "Assunto": "Análise do log do relatório",
+          "Data": "23/06/2026 11:40:00",
+          "Canal": "Portal",
+          "Interna": "Sim",
+          "Solicitante": "Eduardo Braga"
+        }
+      ]
+    },
+    {
+      "name": "Pesquisas de Satisfação",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Nota",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Comentário",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Solicitante",
+          "type": "RELATIONSHIP",
+          "table": "Solicitantes"
+        },
+        {
+          "name": "Categoria",
+          "type": "RELATIONSHIP",
+          "table": "Categorias"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "CSAT-0091",
+          "Data": "20/06/2026",
+          "Nota": "5",
+          "Comentário": "Resolvido no mesmo dia.",
+          "Solicitante": "Vanessa Lima",
+          "Categoria": "Acesso e senha"
+        }
+      ]
+    }
+  ]
+}

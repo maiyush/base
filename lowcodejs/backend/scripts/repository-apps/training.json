@@ -1,0 +1,261 @@
+{
+  "id": "training",
+  "name": "Treinamentos e Capacitação",
+  "prefix": "Treinamentos",
+  "description": "Catálogo de treinamentos, turmas abertas, inscrições e o certificado emitido a cada conclusão.",
+  "category": "Recursos Humanos",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Trilhas",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Público-alvo",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Descrição",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Integração de novos",
+          "Público-alvo": "Todos"
+        },
+        {
+          "Nome": "Segurança do trabalho",
+          "Público-alvo": "Operação"
+        },
+        {
+          "Nome": "Liderança",
+          "Público-alvo": "Gestores"
+        }
+      ]
+    },
+    {
+      "name": "Cursos",
+      "style": "CARD",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Carga horária",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Modalidade",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Presencial",
+              "color": "#3b82f6"
+            },
+            {
+              "label": "Online",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Híbrido",
+              "color": "#8b5cf6"
+            }
+          ]
+        },
+        {
+          "name": "Capa",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Ementa",
+          "type": "TEXT_LONG",
+          "format": "RICH_TEXT"
+        },
+        {
+          "name": "Obrigatório",
+          "type": "DROPDOWN",
+          "options": [
+            "Sim",
+            "Não"
+          ]
+        },
+        {
+          "name": "Trilha",
+          "type": "RELATIONSHIP",
+          "table": "Trilhas"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "NR-35 — Trabalho em altura",
+          "Carga horária": "8",
+          "Modalidade": "Presencial",
+          "Obrigatório": "Sim",
+          "Trilha": "Segurança do trabalho"
+        },
+        {
+          "Nome": "Feedback que desenvolve",
+          "Carga horária": "6",
+          "Modalidade": "Online",
+          "Obrigatório": "Não",
+          "Trilha": "Liderança"
+        },
+        {
+          "Nome": "Nossa cultura em 90 minutos",
+          "Carga horária": "2",
+          "Modalidade": "Online",
+          "Obrigatório": "Sim",
+          "Trilha": "Integração de novos"
+        }
+      ],
+      "layout": {
+        "title": "Nome",
+        "description": "Ementa",
+        "cover": "Capa"
+      }
+    },
+    {
+      "name": "Turmas",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Início",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Término",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Vagas",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Local",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Curso",
+          "type": "RELATIONSHIP",
+          "table": "Cursos"
+        },
+        {
+          "name": "Instrutor",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "NR35-2026-03",
+          "Início": "14/07/2026",
+          "Término": "14/07/2026",
+          "Vagas": "20",
+          "Local": "Sala de treinamento A",
+          "Curso": "NR-35 — Trabalho em altura"
+        },
+        {
+          "Identificação": "FEED-2026-02",
+          "Início": "20/07/2026",
+          "Término": "21/07/2026",
+          "Vagas": "15",
+          "Local": "Online",
+          "Curso": "Feedback que desenvolve"
+        }
+      ]
+    },
+    {
+      "name": "Inscrições",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Presença",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Nota final",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Inscrito",
+              "color": "#3b82f6"
+            },
+            {
+              "label": "Concluído",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Reprovado",
+              "color": "#ef4444"
+            },
+            {
+              "label": "Desistente",
+              "color": "#64748b"
+            }
+          ]
+        },
+        {
+          "name": "Certificado",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Turma",
+          "type": "RELATIONSHIP",
+          "table": "Turmas"
+        },
+        {
+          "name": "Participante",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "INS-NR35-001",
+          "Data": "01/07/2026",
+          "Presença": "100.0",
+          "Nota final": "9.5",
+          "Situação": "Concluído",
+          "Turma": "NR35-2026-03"
+        },
+        {
+          "Identificação": "INS-FEED-004",
+          "Data": "05/07/2026",
+          "Situação": "Inscrito",
+          "Turma": "FEED-2026-02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "id": "quality-control",
+  "name": "Controle de Qualidade",
+  "prefix": "Qualidade",
+  "description": "Inspeção por lote contra plano de controle, com registro de não conformidade e plano de ação.",
+  "category": "Cadeia de Suprimentos",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Planos de Controle",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Norma",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Frequência",
+          "type": "DROPDOWN",
+          "options": [
+            "Por lote",
+            "Diária",
+            "Semanal",
+            "Amostral"
+          ]
+        },
+        {
+          "name": "Critério",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Dimensional de usinagem",
+          "Norma": "ISO 2768",
+          "Frequência": "Por lote",
+          "Critério": "Tolerância geral média."
+        },
+        {
+          "Nome": "Torque de aperto",
+          "Norma": "IN-QA-07",
+          "Frequência": "Amostral",
+          "Critério": "Amostra de 5 peças por hora."
+        }
+      ]
+    },
+    {
+      "name": "Lotes",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Produção",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Quantidade",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Turno",
+          "type": "DROPDOWN",
+          "options": [
+            "Manhã",
+            "Tarde",
+            "Noite"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "LT-2026-0611",
+          "Produção": "11/06/2026",
+          "Quantidade": "500",
+          "Turno": "Manhã"
+        },
+        {
+          "Identificação": "LT-2026-0612",
+          "Produção": "12/06/2026",
+          "Quantidade": "480",
+          "Turno": "Tarde"
+        }
+      ]
+    },
+    {
+      "name": "Inspeções",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Amostra",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Reprovadas",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Resultado",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Aprovado",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Aprovado com ressalva",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Reprovado",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Lote",
+          "type": "RELATIONSHIP",
+          "table": "Lotes"
+        },
+        {
+          "name": "Plano",
+          "type": "RELATIONSHIP",
+          "table": "Planos de Controle"
+        },
+        {
+          "name": "Inspetor",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "INS-0611-D",
+          "Data": "11/06/2026",
+          "Amostra": "20",
+          "Reprovadas": "0",
+          "Resultado": "Aprovado",
+          "Lote": "LT-2026-0611",
+          "Plano": "Dimensional de usinagem"
+        },
+        {
+          "Identificação": "INS-0612-T",
+          "Data": "12/06/2026",
+          "Amostra": "20",
+          "Reprovadas": "3",
+          "Resultado": "Reprovado",
+          "Lote": "LT-2026-0612",
+          "Plano": "Torque de aperto"
+        }
+      ]
+    },
+    {
+      "name": "Não Conformidades",
+      "fields": [
+        {
+          "name": "Título",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Abertura",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Gravidade",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Leve",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Grave",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Causa raiz",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Ação corretiva",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Prazo",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Inspeção",
+          "type": "RELATIONSHIP",
+          "table": "Inspeções"
+        },
+        {
+          "name": "Responsável",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Título": "Torque abaixo do especificado",
+          "Abertura": "12/06/2026",
+          "Gravidade": "Grave",
+          "Causa raiz": "Torquímetro fora de calibração.",
+          "Ação corretiva": "Calibrar e reinspecionar o lote.",
+          "Prazo": "19/06/2026",
+          "Inspeção": "INS-0612-T"
+        }
+      ]
+    }
+  ]
+}

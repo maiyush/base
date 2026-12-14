@@ -1,0 +1,267 @@
+{
+  "id": "equipment-rental",
+  "name": "Locação de Equipamentos",
+  "prefix": "Locação",
+  "description": "Agenda de locação: disponibilidade por equipamento, reservas por período, devoluções e registro de avaria.",
+  "category": "Vendas",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Equipamentos",
+      "style": "CARD",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Patrimônio",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Diária",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Disponível",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Locado",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Manutenção",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Foto",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Especificação",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Betoneira 400L",
+          "Patrimônio": "EQ-0031",
+          "Diária": "120.00",
+          "Especificação": "Motor 2cv, monofásica.",
+          "Situação": "Locado"
+        },
+        {
+          "Nome": "Andaime tubular 1,5m",
+          "Patrimônio": "EQ-0052",
+          "Diária": "35.00",
+          "Especificação": "Módulo com plataforma.",
+          "Situação": "Disponível"
+        },
+        {
+          "Nome": "Compactador de solo",
+          "Patrimônio": "EQ-0077",
+          "Diária": "190.00",
+          "Especificação": "Placa vibratória a gasolina.",
+          "Situação": "Manutenção"
+        }
+      ],
+      "layout": {
+        "title": "Nome",
+        "description": "Especificação",
+        "cover": "Foto"
+      }
+    },
+    {
+      "name": "Locatários",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Documento",
+          "type": "TEXT_SHORT",
+          "format": "CPF"
+        },
+        {
+          "name": "Telefone",
+          "type": "TEXT_SHORT",
+          "format": "PHONE"
+        },
+        {
+          "name": "E-mail",
+          "type": "TEXT_SHORT",
+          "format": "EMAIL"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Obras Martins",
+          "Documento": "321.654.987-91",
+          "Telefone": "(11) 98888-1122"
+        },
+        {
+          "Nome": "Reformas Lopes",
+          "Documento": "741.852.963-55",
+          "Telefone": "(11) 97777-3344"
+        }
+      ]
+    },
+    {
+      "name": "Reservas",
+      "style": "CALENDAR",
+      "layout": {
+        "title": "Título",
+        "description": "Descrição",
+        "startDate": "Data início",
+        "endDate": "Data término",
+        "color": "Cor"
+      },
+      "fields": [
+        {
+          "name": "Título",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Descrição",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Data início",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Data término",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Cor",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Confirmada",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Provisória",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Cancelada",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Valor previsto",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Equipamento",
+          "type": "RELATIONSHIP",
+          "table": "Equipamentos"
+        },
+        {
+          "name": "Locatário",
+          "type": "RELATIONSHIP",
+          "table": "Locatários"
+        },
+        {
+          "name": "Atendente",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Título": "Betoneira — Obras Martins",
+          "Descrição": "Retirada no depósito às 8h.",
+          "Data início": "10/07/2026",
+          "Data término": "17/07/2026",
+          "Cor": "Confirmada",
+          "Valor previsto": "840.00",
+          "Equipamento": "Betoneira 400L",
+          "Locatário": "Obras Martins"
+        },
+        {
+          "Título": "Andaimes — Reformas Lopes",
+          "Descrição": "Entrega na obra, 6 módulos.",
+          "Data início": "12/07/2026",
+          "Data término": "26/07/2026",
+          "Cor": "Provisória",
+          "Valor previsto": "490.00",
+          "Equipamento": "Andaime tubular 1,5m",
+          "Locatário": "Reformas Lopes"
+        }
+      ]
+    },
+    {
+      "name": "Devoluções",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Avaria",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Sem avaria",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Leve",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Grave",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Laudo",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Reserva",
+          "type": "RELATIONSHIP",
+          "table": "Reservas"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "DEV-0031",
+          "Data": "17/07/2026",
+          "Avaria": "Leve",
+          "Laudo": "Pá com desgaste normal de uso.",
+          "Reserva": "Betoneira — Obras Martins"
+        }
+      ]
+    }
+  ]
+}

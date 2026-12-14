@@ -1,0 +1,168 @@
+{
+  "id": "inventory-control",
+  "name": "Controle de Estoque",
+  "prefix": "Estoque",
+  "description": "Produtos, fornecedores e depósitos com registro de entradas e saídas para acompanhar o saldo de cada item.",
+  "category": "Estoque",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Categorias de Produto",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Descrição",
+          "type": "TEXT_LONG"
+        }
+      ]
+    },
+    {
+      "name": "Fornecedores",
+      "fields": [
+        {
+          "name": "Razão social",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "CNPJ",
+          "type": "TEXT_SHORT",
+          "format": "CNPJ"
+        },
+        {
+          "name": "E-mail",
+          "type": "TEXT_SHORT",
+          "format": "EMAIL"
+        },
+        {
+          "name": "Telefone",
+          "type": "TEXT_SHORT",
+          "format": "PHONE"
+        },
+        {
+          "name": "Cidade",
+          "type": "TEXT_SHORT"
+        }
+      ]
+    },
+    {
+      "name": "Depósitos",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Endereço",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Responsável",
+          "type": "USER"
+        }
+      ]
+    },
+    {
+      "name": "Produtos",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Código",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Unidade",
+          "type": "DROPDOWN",
+          "options": [
+            "Unidade",
+            "Caixa",
+            "Quilo",
+            "Litro",
+            "Metro"
+          ]
+        },
+        {
+          "name": "Preço de custo",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Preço de venda",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Estoque mínimo",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Foto",
+          "type": "FILE"
+        },
+        {
+          "name": "Categoria",
+          "type": "RELATIONSHIP",
+          "table": "Categorias de Produto"
+        },
+        {
+          "name": "Fornecedor",
+          "type": "RELATIONSHIP",
+          "table": "Fornecedores"
+        }
+      ]
+    },
+    {
+      "name": "Movimentações",
+      "fields": [
+        {
+          "name": "Documento",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Tipo",
+          "type": "DROPDOWN",
+          "options": [
+            "Entrada",
+            "Saída",
+            "Ajuste",
+            "Transferência"
+          ]
+        },
+        {
+          "name": "Quantidade",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Data",
+          "type": "DATE"
+        },
+        {
+          "name": "Produto",
+          "type": "RELATIONSHIP",
+          "table": "Produtos"
+        },
+        {
+          "name": "Depósito",
+          "type": "RELATIONSHIP",
+          "table": "Depósitos"
+        },
+        {
+          "name": "Observações",
+          "type": "TEXT_LONG"
+        }
+      ]
+    }
+  ]
+}

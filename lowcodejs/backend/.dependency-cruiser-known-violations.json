@@ -1,0 +1,476 @@
+[
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/error-log.ts",
+    "unresolvedTo": "#models/error-log",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/extension.ts",
+    "unresolvedTo": "#models/extension",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/field.ts",
+    "unresolvedTo": "#models/field",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/logger.ts",
+    "unresolvedTo": "#models/logger",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/menu.ts",
+    "unresolvedTo": "#models/menu",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/notification.ts",
+    "unresolvedTo": "#models/notification",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/permission.ts",
+    "unresolvedTo": "#models/permission",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/setting.ts",
+    "unresolvedTo": "#models/setting",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/storage.ts",
+    "unresolvedTo": "#models/storage",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/table.ts",
+    "unresolvedTo": "#models/table",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/user-group.ts",
+    "unresolvedTo": "#models/user-group",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/user.ts",
+    "unresolvedTo": "#models/user",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/workspace-member.ts",
+    "unresolvedTo": "#models/workspace-member",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/core/openapi/response.ts",
+    "to": "app/models/workspace.ts",
+    "unresolvedTo": "#models/workspace",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "core-imports-only-core"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/extensions/core/tools/bpm-modeler/openapi.ts",
+    "to": "app/models/user.ts",
+    "unresolvedTo": "#models/user",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "models-only-in-repositories"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/relationship-deletion/relationship-deletion.service.ts",
+    "to": "app/models/relationship-link.ts",
+    "unresolvedTo": "#models/relationship-link",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-subpath-import",
+      "local",
+      "type-only",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "models-only-in-repositories"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/relationship-fk/relationship-fk.service.ts",
+    "to": "app/models/relationship-link.ts",
+    "unresolvedTo": "#models/relationship-link",
+    "dependencyTypes": [
+      "aliased",
+      "aliased-subpath-import",
+      "local",
+      "type-only",
+      "import"
+    ],
+    "rule": {
+      "severity": "error",
+      "name": "models-only-in-repositories"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/policies/user.policy.ts",
+    "to": "app/services/user-group-authority/user-group-authority.service.ts",
+    "unresolvedTo": "#services/user-group-authority/user-group-authority.service",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "policy-imports-core-domain"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/policies/user.policy.ts",
+    "to": "app/services/workspace-lookup/workspace-lookup.service.ts",
+    "unresolvedTo": "#services/workspace-lookup/workspace-lookup.service",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "policy-imports-core-domain"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/policies/workspace.policy.ts",
+    "to": "app/services/user-group-authority/user-group-authority.service.ts",
+    "unresolvedTo": "#services/user-group-authority/user-group-authority.service",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "policy-imports-core-domain"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/policies/workspace.policy.ts",
+    "to": "app/services/workspace-lookup/workspace-lookup.service.ts",
+    "unresolvedTo": "#services/workspace-lookup/workspace-lookup.service",
+    "dependencyTypes": ["aliased", "aliased-subpath-import", "local", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "policy-imports-core-domain"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/extensions/core/tools/installation-import/import-queue.service.ts",
+    "to": "node_modules/bullmq/dist/cjs/index.js",
+    "unresolvedTo": "bullmq",
+    "dependencyTypes": ["npm", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/extensions/core/tools/installation-import/import-worker.contract.ts",
+    "to": "node_modules/bullmq/dist/cjs/index.js",
+    "unresolvedTo": "bullmq",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/extensions/core/tools/installation-import/import-worker.service.ts",
+    "to": "node_modules/bullmq/dist/cjs/index.js",
+    "unresolvedTo": "bullmq",
+    "dependencyTypes": ["npm", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/extensions/core/tools/tables-import-export/import-table-socket.contract.ts",
+    "to": "node_modules/socket.io/wrapper.mjs",
+    "unresolvedTo": "socket.io",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/extensions/core/tools/tables-import-export/import-table-socket.service.ts",
+    "to": "node_modules/socket.io/wrapper.mjs",
+    "unresolvedTo": "socket.io",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/chat-socket/chat-socket.contract.ts",
+    "to": "node_modules/socket.io/wrapper.mjs",
+    "unresolvedTo": "socket.io",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/extension-runtime/extension-runtime.contract.ts",
+    "to": "node_modules/socket.io/wrapper.mjs",
+    "unresolvedTo": "socket.io",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/mail-worker/mail-worker.contract.ts",
+    "to": "node_modules/bullmq/dist/cjs/index.js",
+    "unresolvedTo": "bullmq",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/notification-socket/notification-socket.contract.ts",
+    "to": "node_modules/socket.io/wrapper.mjs",
+    "unresolvedTo": "socket.io",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/notification-socket/notification-socket.fake.ts",
+    "to": "node_modules/socket.io/wrapper.mjs",
+    "unresolvedTo": "socket.io",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/redis/redis.contract.ts",
+    "to": "node_modules/ioredis/built/index.js",
+    "unresolvedTo": "ioredis",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/csv-import-socket/csv-import-socket.contract.ts",
+    "to": "node_modules/socket.io/wrapper.mjs",
+    "unresolvedTo": "socket.io",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/csv-import-worker/csv-import-worker.contract.ts",
+    "to": "node_modules/bullmq/dist/cjs/index.js",
+    "unresolvedTo": "bullmq",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/file-batch-socket/file-batch-socket.contract.ts",
+    "to": "node_modules/socket.io/wrapper.mjs",
+    "unresolvedTo": "socket.io",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/socket-auth/socket-auth.contract.ts",
+    "to": "node_modules/socket.io/wrapper.mjs",
+    "unresolvedTo": "socket.io",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/storage-optimization-worker/storage-optimization-worker.contract.ts",
+    "to": "node_modules/bullmq/dist/cjs/index.js",
+    "unresolvedTo": "bullmq",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/storage-config/storage-config.contract.ts",
+    "to": "node_modules/@aws-sdk/client-s3/dist-cjs/index.js",
+    "unresolvedTo": "@aws-sdk/client-s3",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/storage-migration-socket/storage-migration-socket.contract.ts",
+    "to": "node_modules/socket.io/wrapper.mjs",
+    "unresolvedTo": "socket.io",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/storage-migration-worker/storage-migration-worker.contract.ts",
+    "to": "node_modules/bullmq/dist/cjs/index.js",
+    "unresolvedTo": "bullmq",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/file-import-socket/file-import-socket.contract.ts",
+    "to": "node_modules/socket.io/wrapper.mjs",
+    "unresolvedTo": "socket.io",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  },
+  {
+    "type": "dependency",
+    "from": "app/services/file-import-worker/file-import-worker.contract.ts",
+    "to": "node_modules/bullmq/dist/cjs/index.js",
+    "unresolvedTo": "bullmq",
+    "dependencyTypes": ["npm", "type-only", "import"],
+    "rule": {
+      "severity": "error",
+      "name": "vendor-sdk-only-in-adapter"
+    }
+  }
+]

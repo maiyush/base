@@ -1,0 +1,13 @@
+{
+  "id": "passwords",
+  "type": "MODULE",
+  "name": "Senhas",
+  "description": "Cofre de senhas com canais privados por padrão e segredos criptografados (AES-256-GCM) em repouso. Inspirado no passbolt.",
+  "version": "1.0.0",
+  "author": "LowcodeJS",
+  "icon": "KeyIcon",
+  "route": "/e/apps/passwords",
+  "requires": {
+    "lowcodejs": ">=1.0.0"
+  }
+}
