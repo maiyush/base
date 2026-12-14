@@ -1,0 +1,213 @@
+{
+  "id": "billing",
+  "name": "Faturamento e Notas",
+  "prefix": "Faturas",
+  "description": "Emissão de faturas por cliente: catálogo de serviços com alíquota, itens da nota e acompanhamento de cada emissão.",
+  "category": "Financeiro",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Clientes",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Documento",
+          "type": "TEXT_SHORT",
+          "format": "CNPJ"
+        },
+        {
+          "name": "E-mail",
+          "type": "TEXT_SHORT",
+          "format": "EMAIL"
+        },
+        {
+          "name": "Endereço",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Inscrição estadual",
+          "type": "TEXT_SHORT"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Atacadão Silva",
+          "Documento": "10.101.101/0001-02",
+          "E-mail": "nf@atacadaosilva.com.br"
+        },
+        {
+          "Nome": "Studio Criativo",
+          "Documento": "20.202.202/0001-23",
+          "E-mail": "financeiro@studiocriativo.com.br"
+        }
+      ]
+    },
+    {
+      "name": "Serviços",
+      "fields": [
+        {
+          "name": "Descrição",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Código",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Valor unitário",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Alíquota ISS",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        }
+      ],
+      "rows": [
+        {
+          "Descrição": "Consultoria mensal",
+          "Código": "14.01",
+          "Valor unitário": "4500.00",
+          "Alíquota ISS": "5.00"
+        },
+        {
+          "Descrição": "Suporte técnico",
+          "Código": "01.07",
+          "Valor unitário": "1800.00",
+          "Alíquota ISS": "3.00"
+        }
+      ]
+    },
+    {
+      "name": "Faturas",
+      "fields": [
+        {
+          "name": "Número",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Emissão",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Competência",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Valor total",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Rascunho",
+              "color": "#64748b"
+            },
+            {
+              "label": "Emitida",
+              "color": "#3b82f6"
+            },
+            {
+              "label": "Paga",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Cancelada",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Cliente",
+          "type": "RELATIONSHIP",
+          "table": "Clientes"
+        },
+        {
+          "name": "Responsável",
+          "type": "USER"
+        },
+        {
+          "name": "PDF",
+          "type": "FILE",
+          "multiple": true
+        }
+      ],
+      "rows": [
+        {
+          "Número": "2026/0455",
+          "Emissão": "01/07/2026",
+          "Competência": "06/2026",
+          "Valor total": "4500.00",
+          "Situação": "Emitida",
+          "Cliente": "Atacadão Silva"
+        },
+        {
+          "Número": "2026/0456",
+          "Emissão": "01/07/2026",
+          "Competência": "06/2026",
+          "Valor total": "1800.00",
+          "Situação": "Paga",
+          "Cliente": "Studio Criativo"
+        }
+      ]
+    },
+    {
+      "name": "Itens da Fatura",
+      "fields": [
+        {
+          "name": "Referência",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Quantidade",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Valor",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Fatura",
+          "type": "RELATIONSHIP",
+          "table": "Faturas"
+        },
+        {
+          "name": "Serviço",
+          "type": "RELATIONSHIP",
+          "table": "Serviços"
+        }
+      ],
+      "rows": [
+        {
+          "Referência": "2026/0455-1",
+          "Quantidade": "1",
+          "Valor": "4500.00",
+          "Fatura": "2026/0455",
+          "Serviço": "Consultoria mensal"
+        },
+        {
+          "Referência": "2026/0456-1",
+          "Quantidade": "1",
+          "Valor": "1800.00",
+          "Fatura": "2026/0456",
+          "Serviço": "Suporte técnico"
+        }
+      ]
+    }
+  ]
+}

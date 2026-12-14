@@ -1,0 +1,13 @@
+{
+  "id": "repository",
+  "type": "MODULE",
+  "name": "Repositório de Apps",
+  "description": "Catálogo de aplicações prontas — cada app instala um conjunto de tabelas relacionadas com um clique.",
+  "version": "1.0.0",
+  "author": "LowcodeJS",
+  "icon": "StorefrontIcon",
+  "route": "/e/core/repository",
+  "requires": {
+    "lowcodejs": ">=1.0.0"
+  }
+}

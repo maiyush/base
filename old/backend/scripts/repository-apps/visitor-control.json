@@ -1,0 +1,224 @@
+{
+  "id": "visitor-control",
+  "name": "Controle de Visitantes",
+  "prefix": "Visitantes",
+  "description": "Portaria: registro de entrada e saída, crachá provisório, anfitrião e veículos autorizados.",
+  "category": "Produtividade",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Motivos de Visita",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Exige agendamento",
+          "type": "DROPDOWN",
+          "options": [
+            "Sim",
+            "Não"
+          ]
+        },
+        {
+          "name": "Área de acesso",
+          "type": "DROPDOWN",
+          "options": [
+            "Recepção",
+            "Escritório",
+            "Fábrica",
+            "Depósito"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Reunião comercial",
+          "Exige agendamento": "Sim",
+          "Área de acesso": "Escritório"
+        },
+        {
+          "Nome": "Entrega de material",
+          "Exige agendamento": "Não",
+          "Área de acesso": "Depósito"
+        },
+        {
+          "Nome": "Manutenção contratada",
+          "Exige agendamento": "Sim",
+          "Área de acesso": "Fábrica"
+        }
+      ]
+    },
+    {
+      "name": "Visitantes",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Documento",
+          "type": "TEXT_SHORT",
+          "format": "CPF"
+        },
+        {
+          "name": "Empresa",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Telefone",
+          "type": "TEXT_SHORT",
+          "format": "PHONE"
+        },
+        {
+          "name": "Foto",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Restrição",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Sem restrição",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Acompanhado",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Bloqueado",
+              "color": "#ef4444"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Amanda Teixeira",
+          "Documento": "222.333.444-05",
+          "Empresa": "Consultoria Vértice",
+          "Telefone": "(11) 94444-1212",
+          "Restrição": "Sem restrição"
+        },
+        {
+          "Nome": "Jonas Ribeiro",
+          "Documento": "666.777.888-30",
+          "Empresa": "Refrigeração Polar",
+          "Telefone": "(11) 93333-2121",
+          "Restrição": "Acompanhado"
+        }
+      ]
+    },
+    {
+      "name": "Veículos",
+      "fields": [
+        {
+          "name": "Placa",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Modelo",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Cor",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Visitante",
+          "type": "RELATIONSHIP",
+          "table": "Visitantes"
+        }
+      ],
+      "rows": [
+        {
+          "Placa": "BRA-2E19",
+          "Modelo": "Fiat Fiorino",
+          "Cor": "Branca",
+          "Visitante": "Jonas Ribeiro"
+        }
+      ]
+    },
+    {
+      "name": "Registros de Acesso",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Entrada",
+          "type": "DATE",
+          "format": "DD_MM_YYYY_HH_MM_SS"
+        },
+        {
+          "name": "Saída",
+          "type": "DATE",
+          "format": "DD_MM_YYYY_HH_MM_SS"
+        },
+        {
+          "name": "Crachá provisório",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "No local",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Encerrado",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Não compareceu",
+              "color": "#64748b"
+            }
+          ]
+        },
+        {
+          "name": "Visitante",
+          "type": "RELATIONSHIP",
+          "table": "Visitantes"
+        },
+        {
+          "name": "Motivo",
+          "type": "RELATIONSHIP",
+          "table": "Motivos de Visita"
+        },
+        {
+          "name": "Anfitrião",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "ACS-2026-06-24-001",
+          "Entrada": "24/06/2026 09:05:00",
+          "Saída": "24/06/2026 10:40:00",
+          "Crachá provisório": "V-018",
+          "Situação": "Encerrado",
+          "Visitante": "Amanda Teixeira",
+          "Motivo": "Reunião comercial"
+        },
+        {
+          "Identificação": "ACS-2026-06-24-002",
+          "Entrada": "24/06/2026 13:20:00",
+          "Crachá provisório": "V-023",
+          "Situação": "No local",
+          "Visitante": "Jonas Ribeiro",
+          "Motivo": "Manutenção contratada"
+        }
+      ]
+    }
+  ]
+}

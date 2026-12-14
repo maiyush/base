@@ -1,0 +1,13 @@
+{
+  "not_materialized": "Campo de relacionamento ainda não materializado",
+  "definition_not_found": "Definição de relacionamento não encontrada",
+  "endpoint_not_found": "Tabela ou campo do relacionamento não encontrado",
+  "not_found": "Relacionamento não encontrado",
+  "endpoint_mismatch": "O relacionamento precisa ter uma ponta na tabela da rota",
+  "side_mismatch": "O lado informado não corresponde à tabela da rota",
+  "required": "Campo obrigatório: vincule outro registro antes de desvincular",
+  "link_not_found": "Vínculo não encontrado",
+  "already_exists": "Já existe um relacionamento para este campo",
+  "field_not_found": "Campo do relacionamento não encontrado",
+  "order_unsupported": "Este relacionamento não tem ordem persistível"
+}

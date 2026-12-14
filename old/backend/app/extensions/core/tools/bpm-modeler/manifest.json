@@ -1,0 +1,15 @@
+{
+  "id": "bpm-modeler",
+  "type": "TOOL",
+  "name": "BPM Modeler",
+  "description": "Modele um processo BPM e automatize-o com a criação de listas e métodos.",
+  "version": "1.0.0",
+  "author": "LowcodeJS",
+  "icon": "FlowArrowIcon",
+  "tool": {
+    "submenu": "tables"
+  },
+  "requires": {
+    "lowcodejs": ">=1.0.0"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "id": "employee-onboarding",
+  "name": "Integração de Colaboradores",
+  "prefix": "Integração",
+  "description": "Onboarding em quadro: checklist por área, acessos a liberar e os equipamentos entregues.",
+  "category": "Recursos Humanos",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Cargos",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Departamento",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Senioridade",
+          "type": "DROPDOWN",
+          "options": [
+            "Estágio",
+            "Júnior",
+            "Pleno",
+            "Sênior"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Analista de Suporte",
+          "Departamento": "Suporte",
+          "Senioridade": "Júnior"
+        },
+        {
+          "Nome": "Pessoa Desenvolvedora",
+          "Departamento": "Tecnologia",
+          "Senioridade": "Pleno"
+        }
+      ]
+    },
+    {
+      "name": "Itens de Checklist",
+      "fields": [
+        {
+          "name": "Descrição",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Área",
+          "type": "DROPDOWN",
+          "options": [
+            "RH",
+            "TI",
+            "Facilities",
+            "Liderança"
+          ]
+        },
+        {
+          "name": "Prazo em dias",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Cargo",
+          "type": "RELATIONSHIP",
+          "table": "Cargos"
+        }
+      ],
+      "rows": [
+        {
+          "Descrição": "Criar conta de e-mail e acessos",
+          "Área": "TI",
+          "Prazo em dias": "1",
+          "Cargo": "Pessoa Desenvolvedora"
+        },
+        {
+          "Descrição": "Entregar crachá e kit de boas-vindas",
+          "Área": "Facilities",
+          "Prazo em dias": "1",
+          "Cargo": "Analista de Suporte"
+        },
+        {
+          "Descrição": "Reunião de expectativas com a liderança",
+          "Área": "Liderança",
+          "Prazo em dias": "5",
+          "Cargo": "Pessoa Desenvolvedora"
+        }
+      ]
+    },
+    {
+      "name": "Admissões",
+      "template": "KANBAN_TEMPLATE",
+      "style": "KANBAN",
+      "rows": [
+        {
+          "Título": "Camila Ferraz — Suporte Jr",
+          "Lista": "Fazendo",
+          "Descrição": "Acessos criados, falta o crachá.",
+          "Porcentagem concluída": "65",
+          "Cargo": "Analista de Suporte"
+        },
+        {
+          "Título": "Igor Salles — Dev Pleno",
+          "Lista": "A Fazer",
+          "Descrição": "Início previsto para 01/08.",
+          "Porcentagem concluída": "0",
+          "Cargo": "Pessoa Desenvolvedora"
+        },
+        {
+          "Título": "Beatriz Nogueira — Suporte Jr",
+          "Lista": "Feito",
+          "Descrição": "Integração concluída em 12/06.",
+          "Porcentagem concluída": "100",
+          "Cargo": "Analista de Suporte"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Cargo",
+          "type": "RELATIONSHIP",
+          "table": "Cargos"
+        }
+      ]
+    },
+    {
+      "name": "Equipamentos Entregues",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Patrimônio",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Tipo",
+          "type": "DROPDOWN",
+          "options": [
+            "Notebook",
+            "Monitor",
+            "Celular",
+            "Headset",
+            "Crachá"
+          ]
+        },
+        {
+          "name": "Entrega",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Termo assinado",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Colaborador",
+          "type": "USER"
+        },
+        {
+          "name": "Admissão",
+          "type": "RELATIONSHIP",
+          "table": "Admissões"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "ENT-0451",
+          "Patrimônio": "NB-2291",
+          "Tipo": "Notebook",
+          "Entrega": "15/06/2026",
+          "Admissão": "Camila Ferraz — Suporte Jr"
+        },
+        {
+          "Identificação": "ENT-0452",
+          "Patrimônio": "MN-0884",
+          "Tipo": "Monitor",
+          "Entrega": "15/06/2026",
+          "Admissão": "Camila Ferraz — Suporte Jr"
+        }
+      ]
+    }
+  ]
+}

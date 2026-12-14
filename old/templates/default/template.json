@@ -1,0 +1,11 @@
+{
+  "id": "default",
+  "name": "Padrão",
+  "version": "1.0.0",
+  "author": "LowCodeJS",
+  "description": "Tema original da plataforma, em azul. Espelha os tokens de frontend/src/styles.css.",
+  "preview": "preview.webp",
+  "fonts": [],
+  "supports": { "darkMode": true },
+  "customizable": ["primary", "radius", "fontSans"]
+}

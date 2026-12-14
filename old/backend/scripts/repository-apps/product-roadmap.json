@@ -1,0 +1,267 @@
+{
+  "id": "product-roadmap",
+  "name": "Roadmap de Produto",
+  "prefix": "Roadmap",
+  "description": "Épicos e entregas por trimestre em quadro, ligados ao feedback que originou cada item.",
+  "category": "TI e Produto",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Temas",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Objetivo estratégico",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Prioridade",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Agora",
+              "color": "#ef4444"
+            },
+            {
+              "label": "Próximo",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Depois",
+              "color": "#64748b"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Onboarding sem atrito",
+          "Prioridade": "Agora"
+        },
+        {
+          "Nome": "Relatórios avançados",
+          "Prioridade": "Próximo"
+        },
+        {
+          "Nome": "Ecossistema de integrações",
+          "Prioridade": "Depois"
+        }
+      ]
+    },
+    {
+      "name": "Trimestres",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Início",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Término",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Capacidade em pontos",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "2026 T3",
+          "Início": "01/07/2026",
+          "Término": "30/09/2026",
+          "Capacidade em pontos": "180"
+        },
+        {
+          "Nome": "2026 T4",
+          "Início": "01/10/2026",
+          "Término": "31/12/2026",
+          "Capacidade em pontos": "170"
+        }
+      ]
+    },
+    {
+      "name": "Épicos",
+      "template": "KANBAN_TEMPLATE",
+      "style": "KANBAN",
+      "rows": [
+        {
+          "Título": "Assistente de primeiros passos",
+          "Lista": "Fazendo",
+          "Descrição": "Checklist guiado nas duas primeiras semanas.",
+          "Porcentagem concluída": "35",
+          "Data de início": "01/07/2026",
+          "Data de vencimento": "15/09/2026",
+          "Tema": "Onboarding sem atrito",
+          "Trimestre": "2026 T3"
+        },
+        {
+          "Título": "Construtor de relatórios",
+          "Lista": "A Fazer",
+          "Descrição": "Depende do novo motor de consulta.",
+          "Porcentagem concluída": "0",
+          "Data de início": "01/10/2026",
+          "Data de vencimento": "15/12/2026",
+          "Tema": "Relatórios avançados",
+          "Trimestre": "2026 T4"
+        },
+        {
+          "Título": "Importação de planilha revisada",
+          "Lista": "Feito",
+          "Descrição": "Entregue no T2 com suporte a 50 mil linhas.",
+          "Porcentagem concluída": "100",
+          "Tema": "Onboarding sem atrito",
+          "Trimestre": "2026 T3"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Tema",
+          "type": "RELATIONSHIP",
+          "table": "Temas"
+        },
+        {
+          "name": "Trimestre",
+          "type": "RELATIONSHIP",
+          "table": "Trimestres"
+        }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "fields": [
+        {
+          "name": "Título",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Origem",
+          "type": "DROPDOWN",
+          "options": [
+            "Cliente",
+            "Suporte",
+            "Vendas",
+            "Interno",
+            "Pesquisa"
+          ]
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Relato",
+          "type": "TEXT_LONG",
+          "format": "RICH_TEXT"
+        },
+        {
+          "name": "Frequência",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Tema",
+          "type": "RELATIONSHIP",
+          "table": "Temas"
+        },
+        {
+          "name": "Registrado por",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Título": "Cliente não entende por onde começar",
+          "Origem": "Suporte",
+          "Data": "12/05/2026",
+          "Frequência": "31",
+          "Tema": "Onboarding sem atrito"
+        },
+        {
+          "Título": "Falta cruzar dados de duas tabelas no relatório",
+          "Origem": "Cliente",
+          "Data": "02/06/2026",
+          "Frequência": "18",
+          "Tema": "Relatórios avançados"
+        }
+      ]
+    },
+    {
+      "name": "Entregas",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Pontos",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Planejada",
+              "color": "#64748b"
+            },
+            {
+              "label": "Em desenvolvimento",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Entregue",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Descartada",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Trimestre",
+          "type": "RELATIONSHIP",
+          "table": "Trimestres"
+        },
+        {
+          "name": "Tema",
+          "type": "RELATIONSHIP",
+          "table": "Temas"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Checklist de ativação",
+          "Pontos": "34",
+          "Situação": "Em desenvolvimento",
+          "Trimestre": "2026 T3",
+          "Tema": "Onboarding sem atrito"
+        },
+        {
+          "Nome": "Editor visual de consultas",
+          "Pontos": "89",
+          "Situação": "Planejada",
+          "Trimestre": "2026 T4",
+          "Tema": "Relatórios avançados"
+        }
+      ]
+    }
+  ]
+}

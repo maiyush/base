@@ -1,0 +1,285 @@
+name: Check Frontend
+
+# Portoes do frontend na ordem da regua (tooling.md §7). Chamado pelo `ci.yml`
+# (PR) e, pelo `main-build-frontend.yml`, no `main.yml` (push): o PR passa pela
+# mesma regua do deploy (tooling.md §8.1). O build daqui so prova que compila:
+# o `.output` da imagem, com a URL da API do ambiente e o carimbo de revisao,
+# sai do job `build` do `main-build-frontend.yml`.
+#
+# Install uma vez, na raiz do workspace; cada passo filtra o pacote com
+# `--fail-if-no-match` (_doc-lib/pnpm.md#filtering).
+#
+# O `src/paraglide/` nao e versionado: `lint` e `typecheck` o compilam antes
+# (`i18n:compile`), e o build pelo plugin do Vite.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+
+      # pnpm na versao de `devEngines.packageManager` e o Node pelo `runtime`, sem
+      # `actions/setup-node` (_doc-lib/pnpm.md#continuous-integration).
+      - name: Setup pnpm e Node
+        uses: pnpm/setup@a0881977cd8ea73b1ed212236c99ca10dcc80cf4 # v3.1.1
+        with:
+          runtime: node@24
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # O app importa o `dist/` do `shared/` (tooling.md §1).
+      - name: Build do shared
+        run: pnpm --filter ./shared --fail-if-no-match build
+
+      # Autor unico, terceira camada (tooling.md §6, regua #214): pega o commit
+      # feito com `--no-verify` ou numa maquina sem o hook `commit-msg`.
+      - name: Autor unico
+        if: github.event_name == 'pull_request'
+        # A base chega por `env:`, nunca interpolada no `run:` (tooling.md §9).
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          log=$(git log --format='%an <%ae>%n%B' "origin/$BASE_REF..HEAD")
+          if printf '%s\n' "$log" | grep -qiE '^(co-authored-by|claude-session):|generated with|noreply@anthropic\.com|anthropic\.com/claude'; then
+            echo '::error::trailer ou marca de agente num commit do PR'; exit 1
+          fi
+          if git log --format='%ae' "origin/$BASE_REF..HEAD" | grep -vqx 'jhollyfer.fr@gmail.com'; then
+            echo '::error::autor fora do permitido num commit do PR'; exit 1
+          fi
+
+      - name: Lint
+        run: pnpm --filter ./frontend --fail-if-no-match lint --max-warnings 0
+
+      # Antes do build: o `routeTree.gen.ts` e versionado, e o `tsc` inclui
+      # `e2e/` (o runner do Playwright nao checa tipo).
+      - name: Typecheck
+        run: pnpm --filter ./frontend --fail-if-no-match typecheck
+
+      # Traducao faltando ou vazia e variavel desconhecida nas mensagens
+      # (_doc-lib/paraglide.md#/checking-translations, i18n.md §4).
+      - name: Mensagens
+        run: pnpm --filter ./frontend --fail-if-no-match i18n:check
+
+      - name: Prettier
+        run: pnpm --filter ./frontend --fail-if-no-match exec prettier --check .
+
+      - name: Testes unitarios
+        run: pnpm --filter ./frontend --fail-if-no-match test:unit
+
+      # O build reprova sem `VITE_API_URL` (frontend.md §3.3); aqui so prova
+      # que compila, entao qualquer URL valida serve.
+      - name: Build
+        env:
+          VITE_API_URL: http://localhost:3000
+        run: pnpm --filter ./frontend --fail-if-no-match build
+
+      # Ciclo entre chunks passa no build e derruba o SSR em runtime
+      # (frontend.md §9.10): le o `.output/` que o passo anterior gerou.
+      - name: Ciclo entre chunks
+        run: pnpm --filter ./frontend --fail-if-no-match chunks:check
+
+      # O build regenera o `routeTree.gen.ts`; diferenca aqui e arquivo
+      # versionado desatualizado (tooling.md §9).
+      - name: routeTree.gen.ts em dia
+        run: git diff --exit-code -- frontend/src/routeTree.gen.ts
+
+  # Playwright contra o app e a API de pe (tooling.md §7, passo 8): a API e a
+  # imagem do proprio commit (`backend/Dockerfile-production`), com Mongo,
+  # Redis, Postgres e o MinIO de teste do compose de teste, nos nomes de
+  # container que os helpers de `e2e/support/` usam (`lowcodejs-redis`,
+  # `lowcodejs-mongo`). A suite leva ~5 h num worker, entao corre em 4 shards
+  # com reporter `blob` e um job final junta o HTML
+  # (_doc-lib/playwright.md#docs/test-sharding). Cada shard roda o setup
+  # wizard e os atores numa base nova: dependencia de projeto roda em todo
+  # shard.
+  e2e:
+    needs: check
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        shardIndex: [1, 2, 3, 4]
+        shardTotal: [4]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Setup pnpm e Node
+        uses: pnpm/setup@a0881977cd8ea73b1ed212236c99ca10dcc80cf4 # v3.1.1
+        with:
+          runtime: node@24
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # O app importa o `dist/` do `shared/` (tooling.md §1).
+      - name: Build do shared
+        run: pnpm --filter ./shared --fail-if-no-match build
+
+      # `backend/.env` da execucao: o modelo de teste com chaves novas e um
+      # segredo de bootstrap sorteado. A API o recebe por `--env-file`, e os
+      # helpers do e2e leem dele o banco e o segredo do wizard
+      # (`e2e/support/env.ts`, `backendEnv`). O MOD-02 publica o catalogo de
+      # apps pela propria API em 127.0.0.1, dai a guarda de saida liberada so
+      # para o repositorio (`docs/ENV.md`).
+      - name: Ambiente da API
+        run: |
+          cp backend/.env.test backend/.env
+          bash backend/scripts/credential-generator.sh backend/.env
+          echo "SETUP_BOOTSTRAP_SECRET=$(openssl rand -hex 24)" >> backend/.env
+          echo "REPOSITORY_ALLOW_PRIVATE_ENDPOINT=true" >> backend/.env
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4
+
+      - name: Imagem da API do commit
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7
+        with:
+          context: .
+          file: ./backend/Dockerfile-production
+          load: true
+          tags: lowcodejs-api:e2e
+          build-args: |
+            GIT_COMMIT=${{ github.sha }}
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+
+      - name: Imagem do MinIO de teste
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7
+        with:
+          context: backend/infra/minio
+          load: true
+          tags: lowcodejs-minio-test:2025-10-15
+          cache-from: type=gha,scope=minio-test
+          cache-to: type=gha,mode=max,scope=minio-test
+
+      # A espera e pelo estado: `--wait` segura ate os healthchecks passarem, e
+      # o `minio-setup` so sai 0 com o bucket criado (tooling.md §8.4).
+      - name: Infra de teste
+        run: |
+          docker compose -f backend/docker-compose.yml up -d --no-build --wait mongo redis postgres minio
+          docker compose -f backend/docker-compose.yml run --rm --no-build minio-setup
+
+      # Migrations e seeders rodam no entrypoint antes do servidor escutar; a
+      # espera e pelo `/health-check` responder 200, com teto de 3 minutos.
+      - name: API de pe
+        run: |
+          docker run -d --name lowcodejs-api --network host \
+            --env-file backend/.env -e NODE_ENV=production lowcodejs-api:e2e
+          for _ in $(seq 1 90); do
+            if curl -fsS -o /dev/null http://127.0.0.1:3000/health-check; then exit 0; fi
+            sleep 2
+          done
+          docker logs lowcodejs-api | tail -n 80
+          exit 1
+
+      # `VITE_API_URL` entra no bundle no build: o app do e2e fala com a API
+      # que subiu acima.
+      - name: Build do app
+        env:
+          VITE_API_URL: http://localhost:3000
+        run: pnpm --filter ./frontend --fail-if-no-match build
+
+      # Sem cache de navegador: a doc nao recomenda (_doc-lib/playwright.md#docs/ci).
+      - name: Navegador
+        run: pnpm --filter ./frontend --fail-if-no-match exec playwright install --with-deps chromium
+
+      # O app sobe pelo `webServer` da config (`pnpm start`) na porta 5173.
+      # `--global-timeout` de 2 h por shard: o da config (6 h) e o da suite num
+      # worker so, e encostaria no teto do job hospedado. O `exec` roda em
+      # `frontend/`, e o `blob-report` cai la.
+      - name: Playwright (${{ matrix.shardIndex }}/${{ matrix.shardTotal }})
+        id: playwright
+        continue-on-error: true
+        env:
+          E2E_BASE_URL: http://localhost:5173
+          E2E_API_URL: http://localhost:3000
+          E2E_RUN_SETUP: "1"
+          E2E_FRESH: "1"
+          NITRO_PORT: "5173"
+          PLAYWRIGHT_BLOB_OUTPUT_DIR: blob-report
+        run: >-
+          pnpm --filter ./frontend --fail-if-no-match exec playwright test -c e2e/playwright.config.ts
+          --workers=1
+          --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
+          --global-timeout=7200000
+          --reporter=blob
+
+      # So o que falhou roda de novo, uma vez (`--last-failed` le o
+      # `.last-run.json` do passo anterior): o que passa aqui vira aviso de
+      # teste instavel, o que falha de novo reprova o shard (tooling.md §10.6;
+      # _doc-lib/playwright.md#docs/ci, https://playwright.dev/docs/test-cli).
+      - name: Reexecucao do que falhou (${{ matrix.shardIndex }}/${{ matrix.shardTotal }})
+        if: steps.playwright.outcome == 'failure'
+        env:
+          E2E_BASE_URL: http://localhost:5173
+          E2E_API_URL: http://localhost:3000
+          E2E_RUN_SETUP: "1"
+          NITRO_PORT: "5173"
+        run: |
+          echo '::warning title=Reexecucao do Playwright::shard ${{ matrix.shardIndex }} teve falha; rodando so o que falhou'
+          pnpm --filter ./frontend --fail-if-no-match exec playwright test -c e2e/playwright.config.ts \
+            --workers=1 --last-failed --global-timeout=1800000 --reporter=list
+
+      - name: Log da API
+        if: failure()
+        run: docker logs lowcodejs-api 2>&1 | tail -n 200
+
+      - name: Blob do shard
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: blob-report-${{ matrix.shardIndex }}
+          path: frontend/blob-report
+          retention-days: 1
+
+  # Junta os blobs num HTML so, mesmo com shard vermelho.
+  e2e-report:
+    if: ${{ !cancelled() }}
+    needs: e2e
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Setup pnpm e Node
+        uses: pnpm/setup@a0881977cd8ea73b1ed212236c99ca10dcc80cf4 # v3.1.1
+        with:
+          runtime: node@24
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Blobs dos shards
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          path: frontend/all-blob-reports
+          pattern: blob-report-*
+          merge-multiple: true
+
+      - name: HTML do e2e
+        run: pnpm --filter ./frontend --fail-if-no-match exec playwright merge-reports --reporter html ./all-blob-reports
+
+      - name: Relatorio do e2e
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: playwright-report-attempt-${{ github.run_attempt }}
+          path: frontend/playwright-report
+          retention-days: 14

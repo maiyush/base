@@ -1,0 +1,17 @@
+{
+  "id": "modern-minimal",
+  "name": "Minimalista moderno",
+  "version": "1.0.0",
+  "author": "tweakcn (Apache-2.0)",
+  "description": "Azul sobre cinzas neutros e cantos discretos. Limpo e direto.",
+  "preview": "preview.webp",
+  "fonts": [],
+  "supports": {
+    "darkMode": true
+  },
+  "customizable": [
+    "primary",
+    "radius",
+    "fontSans"
+  ]
+}

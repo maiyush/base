@@ -1,0 +1,291 @@
+{
+  "id": "testing-and-acceptance",
+  "name": "Testes e Homologação",
+  "prefix": "Testes",
+  "description": "Casos de teste por suíte, execução por ciclo de homologação e o aceite formal do solicitante.",
+  "category": "TI e Produto",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Suítes",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Módulo",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Tipo",
+          "type": "DROPDOWN",
+          "options": [
+            "Funcional",
+            "Regressão",
+            "Integração",
+            "Aceitação",
+            "Desempenho"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Cadastro de clientes",
+          "Módulo": "CRM",
+          "Tipo": "Funcional"
+        },
+        {
+          "Nome": "Fechamento financeiro",
+          "Módulo": "Financeiro",
+          "Tipo": "Regressão"
+        },
+        {
+          "Nome": "Integração com o ERP",
+          "Módulo": "Integrações",
+          "Tipo": "Integração"
+        }
+      ]
+    },
+    {
+      "name": "Casos de Teste",
+      "fields": [
+        {
+          "name": "Título",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Pré-condição",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Passos",
+          "type": "TEXT_LONG",
+          "format": "RICH_TEXT"
+        },
+        {
+          "name": "Resultado esperado",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Prioridade",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Alta",
+              "color": "#ef4444"
+            },
+            {
+              "label": "Média",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Baixa",
+              "color": "#22c55e"
+            }
+          ]
+        },
+        {
+          "name": "Suíte",
+          "type": "RELATIONSHIP",
+          "table": "Suítes"
+        }
+      ],
+      "rows": [
+        {
+          "Título": "Criar cliente com CNPJ válido",
+          "Pré-condição": "Usuário com permissão de cadastro.",
+          "Resultado esperado": "Cliente salvo e visível na listagem.",
+          "Prioridade": "Alta",
+          "Suíte": "Cadastro de clientes"
+        },
+        {
+          "Título": "Bloquear CNPJ duplicado",
+          "Pré-condição": "Existir cliente com o mesmo CNPJ.",
+          "Resultado esperado": "Mensagem de erro no campo documento.",
+          "Prioridade": "Alta",
+          "Suíte": "Cadastro de clientes"
+        },
+        {
+          "Título": "Conciliar lançamentos do mês",
+          "Pré-condição": "Competência aberta com 100 lançamentos.",
+          "Resultado esperado": "Saldo confere com o extrato.",
+          "Prioridade": "Média",
+          "Suíte": "Fechamento financeiro"
+        }
+      ]
+    },
+    {
+      "name": "Ciclos de Homologação",
+      "template": "KANBAN_TEMPLATE",
+      "style": "KANBAN",
+      "rows": [
+        {
+          "Título": "Homologação 4.13.0",
+          "Lista": "Fazendo",
+          "Descrição": "32 de 48 casos executados.",
+          "Porcentagem concluída": "66",
+          "Data de vencimento": "05/07/2026",
+          "Suíte": "Cadastro de clientes"
+        },
+        {
+          "Título": "Regressão trimestral",
+          "Lista": "A Fazer",
+          "Descrição": "Agendada para a primeira semana de agosto.",
+          "Porcentagem concluída": "0",
+          "Suíte": "Fechamento financeiro"
+        },
+        {
+          "Título": "Homologação 4.12.0",
+          "Lista": "Feito",
+          "Descrição": "Aceite assinado em 09/06.",
+          "Porcentagem concluída": "100",
+          "Suíte": "Cadastro de clientes"
+        }
+      ],
+      "fields": [
+        {
+          "name": "Suíte",
+          "type": "RELATIONSHIP",
+          "table": "Suítes"
+        }
+      ]
+    },
+    {
+      "name": "Execuções",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Resultado",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Passou",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Falhou",
+              "color": "#ef4444"
+            },
+            {
+              "label": "Bloqueado",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Não executado",
+              "color": "#64748b"
+            }
+          ]
+        },
+        {
+          "name": "Observação",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Evidência",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Caso",
+          "type": "RELATIONSHIP",
+          "table": "Casos de Teste"
+        },
+        {
+          "name": "Testador",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "EXE-413-001",
+          "Data": "01/07/2026",
+          "Resultado": "Passou",
+          "Caso": "Criar cliente com CNPJ válido"
+        },
+        {
+          "Identificação": "EXE-413-002",
+          "Data": "01/07/2026",
+          "Resultado": "Falhou",
+          "Observação": "Aceitou CNPJ repetido em maiúsculas com pontuação diferente.",
+          "Caso": "Bloquear CNPJ duplicado"
+        }
+      ]
+    },
+    {
+      "name": "Aceites",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Parecer",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Decisão",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Aceito",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Aceito com ressalva",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Rejeitado",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Termo",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Solicitante",
+          "type": "USER"
+        },
+        {
+          "name": "Ciclo",
+          "type": "RELATIONSHIP",
+          "table": "Ciclos de Homologação"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "ACE-412",
+          "Data": "09/06/2026",
+          "Parecer": "Todos os casos críticos passaram.",
+          "Decisão": "Aceito",
+          "Ciclo": "Homologação 4.12.0"
+        }
+      ]
+    }
+  ]
+}

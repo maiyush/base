@@ -1,0 +1,328 @@
+{
+  "id": "event-planning",
+  "name": "Planejamento de Eventos",
+  "prefix": "Eventos",
+  "description": "Agenda de eventos com local, fornecedores contratados, orçamento item a item e as inscrições recebidas.",
+  "category": "Marketing",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Locais",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Endereço",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Capacidade",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Diária",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Contato",
+          "type": "TEXT_SHORT",
+          "format": "PHONE"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Centro de Convenções Aurora",
+          "Endereço": "Av. das Nações, 900",
+          "Capacidade": "800",
+          "Diária": "22000.00",
+          "Contato": "(11) 3900-1000"
+        },
+        {
+          "Nome": "Auditório da Sede",
+          "Endereço": "Rua Interna, 15",
+          "Capacidade": "120",
+          "Diária": "0.00"
+        }
+      ]
+    },
+    {
+      "name": "Fornecedores",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Serviço",
+          "type": "DROPDOWN",
+          "options": [
+            "Buffet",
+            "Som e luz",
+            "Gráfica",
+            "Segurança",
+            "Filmagem"
+          ]
+        },
+        {
+          "name": "Telefone",
+          "type": "TEXT_SHORT",
+          "format": "PHONE"
+        },
+        {
+          "name": "E-mail",
+          "type": "TEXT_SHORT",
+          "format": "EMAIL"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Sabor & Arte Buffet",
+          "Serviço": "Buffet",
+          "Telefone": "(11) 3222-4455"
+        },
+        {
+          "Nome": "Palco Livre Produções",
+          "Serviço": "Som e luz",
+          "Telefone": "(11) 3555-6677"
+        }
+      ]
+    },
+    {
+      "name": "Eventos",
+      "style": "CALENDAR",
+      "layout": {
+        "title": "Título",
+        "description": "Descrição",
+        "startDate": "Data início",
+        "endDate": "Data término",
+        "color": "Cor"
+      },
+      "fields": [
+        {
+          "name": "Título",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Descrição",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Data início",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Data término",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Cor",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Planejamento",
+              "color": "#64748b"
+            },
+            {
+              "label": "Confirmado",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Em execução",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Encerrado",
+              "color": "#3b82f6"
+            }
+          ]
+        },
+        {
+          "name": "Público esperado",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Orçamento",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Local",
+          "type": "RELATIONSHIP",
+          "table": "Locais"
+        },
+        {
+          "name": "Coordenador",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Título": "Encontro Anual de Clientes",
+          "Descrição": "Painéis, cases e jantar de encerramento.",
+          "Data início": "22/09/2026",
+          "Data término": "23/09/2026",
+          "Cor": "Confirmado",
+          "Público esperado": "600",
+          "Orçamento": "180000.00",
+          "Local": "Centro de Convenções Aurora"
+        },
+        {
+          "Título": "Workshop de produto",
+          "Descrição": "Turma reduzida, mão na massa.",
+          "Data início": "14/08/2026",
+          "Data término": "14/08/2026",
+          "Cor": "Planejamento",
+          "Público esperado": "80",
+          "Orçamento": "12000.00",
+          "Local": "Auditório da Sede"
+        }
+      ]
+    },
+    {
+      "name": "Itens de Orçamento",
+      "fields": [
+        {
+          "name": "Descrição",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Quantidade",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Valor unitário",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Valor total",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Cotado",
+              "color": "#64748b"
+            },
+            {
+              "label": "Contratado",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Pago",
+              "color": "#3b82f6"
+            }
+          ]
+        },
+        {
+          "name": "Evento",
+          "type": "RELATIONSHIP",
+          "table": "Eventos"
+        },
+        {
+          "name": "Fornecedor",
+          "type": "RELATIONSHIP",
+          "table": "Fornecedores"
+        }
+      ],
+      "rows": [
+        {
+          "Descrição": "Coffee break dois dias",
+          "Quantidade": "600",
+          "Valor unitário": "48.00",
+          "Valor total": "28800.00",
+          "Situação": "Contratado",
+          "Evento": "Encontro Anual de Clientes",
+          "Fornecedor": "Sabor & Arte Buffet"
+        },
+        {
+          "Descrição": "Sonorização do auditório principal",
+          "Quantidade": "1",
+          "Valor unitário": "19000.00",
+          "Valor total": "19000.00",
+          "Situação": "Cotado",
+          "Evento": "Encontro Anual de Clientes",
+          "Fornecedor": "Palco Livre Produções"
+        }
+      ]
+    },
+    {
+      "name": "Inscrições",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "E-mail",
+          "type": "TEXT_SHORT",
+          "format": "EMAIL"
+        },
+        {
+          "name": "Empresa",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Inscrito",
+              "color": "#3b82f6"
+            },
+            {
+              "label": "Confirmado",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Compareceu",
+              "color": "#8b5cf6"
+            },
+            {
+              "label": "Faltou",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Evento",
+          "type": "RELATIONSHIP",
+          "table": "Eventos"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Ricardo Aguiar",
+          "E-mail": "ricardo@clientefiel.com.br",
+          "Empresa": "Cliente Fiel Ltda",
+          "Data": "01/07/2026",
+          "Situação": "Confirmado",
+          "Evento": "Encontro Anual de Clientes"
+        }
+      ]
+    }
+  ]
+}

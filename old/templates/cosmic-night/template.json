@@ -1,0 +1,17 @@
+{
+  "id": "cosmic-night",
+  "name": "Noite cósmica",
+  "version": "1.0.0",
+  "author": "tweakcn (Apache-2.0)",
+  "description": "Roxo profundo com fundo lavanda; brilha no modo escuro.",
+  "preview": "preview.webp",
+  "fonts": [],
+  "supports": {
+    "darkMode": true
+  },
+  "customizable": [
+    "primary",
+    "radius",
+    "fontSans"
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "id": "campaigns",
+  "name": "Campanhas de Marketing",
+  "prefix": "Campanhas",
+  "description": "Campanhas por canal com verba, peças criativas e a apuração de resultado contra a meta.",
+  "category": "Marketing",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Canais",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Tipo",
+          "type": "DROPDOWN",
+          "options": [
+            "Digital",
+            "Offline",
+            "Parceria",
+            "Próprio"
+          ]
+        },
+        {
+          "name": "Custo médio por clique",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Observações",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Busca paga",
+          "Tipo": "Digital",
+          "Custo médio por clique": "2.35"
+        },
+        {
+          "Nome": "Redes sociais",
+          "Tipo": "Digital",
+          "Custo médio por clique": "1.10"
+        },
+        {
+          "Nome": "Evento setorial",
+          "Tipo": "Offline"
+        }
+      ]
+    },
+    {
+      "name": "Públicos",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Faixa etária",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Região",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Interesses",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Gestores de PME",
+          "Faixa etária": "30-50",
+          "Região": "Sudeste"
+        },
+        {
+          "Nome": "Estudantes de tecnologia",
+          "Faixa etária": "18-26",
+          "Região": "Nacional"
+        }
+      ]
+    },
+    {
+      "name": "Campanhas",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Início",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Término",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Verba",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Meta de leads",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Objetivo",
+          "type": "DROPDOWN",
+          "options": [
+            "Reconhecimento",
+            "Geração de leads",
+            "Conversão",
+            "Retenção"
+          ]
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Planejada",
+              "color": "#64748b"
+            },
+            {
+              "label": "No ar",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Pausada",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Encerrada",
+              "color": "#3b82f6"
+            }
+          ]
+        },
+        {
+          "name": "Público",
+          "type": "RELATIONSHIP",
+          "table": "Públicos"
+        },
+        {
+          "name": "Responsável",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Lançamento do plano Corporativo",
+          "Início": "01/06/2026",
+          "Término": "31/07/2026",
+          "Verba": "80000.00",
+          "Meta de leads": "600",
+          "Objetivo": "Geração de leads",
+          "Situação": "No ar",
+          "Público": "Gestores de PME"
+        },
+        {
+          "Nome": "Programa de estágio 2026",
+          "Início": "15/07/2026",
+          "Término": "31/08/2026",
+          "Verba": "25000.00",
+          "Meta de leads": "1200",
+          "Objetivo": "Reconhecimento",
+          "Situação": "Planejada",
+          "Público": "Estudantes de tecnologia"
+        }
+      ]
+    },
+    {
+      "name": "Peças",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Formato",
+          "type": "DROPDOWN",
+          "options": [
+            "Banner",
+            "Vídeo",
+            "E-mail",
+            "Post",
+            "Landing page"
+          ]
+        },
+        {
+          "name": "Arquivo",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Texto",
+          "type": "TEXT_LONG",
+          "format": "RICH_TEXT"
+        },
+        {
+          "name": "Aprovada",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Sim",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Não",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Campanha",
+          "type": "RELATIONSHIP",
+          "table": "Campanhas"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Banner topo — plano Corporativo",
+          "Formato": "Banner",
+          "Aprovada": "Sim",
+          "Campanha": "Lançamento do plano Corporativo"
+        },
+        {
+          "Nome": "Vídeo depoimento cliente",
+          "Formato": "Vídeo",
+          "Aprovada": "Não",
+          "Campanha": "Lançamento do plano Corporativo"
+        }
+      ]
+    },
+    {
+      "name": "Resultados",
+      "fields": [
+        {
+          "name": "Referência",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Período",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Investido",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Impressões",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Cliques",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Leads",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Campanha",
+          "type": "RELATIONSHIP",
+          "table": "Campanhas"
+        },
+        {
+          "name": "Canal",
+          "type": "RELATIONSHIP",
+          "table": "Canais"
+        }
+      ],
+      "rows": [
+        {
+          "Referência": "RES-CORP-06",
+          "Período": "06/2026",
+          "Investido": "38000.00",
+          "Impressões": "820000",
+          "Cliques": "16200",
+          "Leads": "340",
+          "Campanha": "Lançamento do plano Corporativo",
+          "Canal": "Busca paga"
+        },
+        {
+          "Referência": "RES-CORP-06-SOC",
+          "Período": "06/2026",
+          "Investido": "12000.00",
+          "Impressões": "1100000",
+          "Cliques": "21000",
+          "Leads": "190",
+          "Campanha": "Lançamento do plano Corporativo",
+          "Canal": "Redes sociais"
+        }
+      ]
+    }
+  ]
+}

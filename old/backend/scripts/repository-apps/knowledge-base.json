@@ -1,0 +1,199 @@
+{
+  "id": "knowledge-base",
+  "name": "Base de Conhecimento",
+  "prefix": "Wiki",
+  "description": "Artigos internos organizados por árvore de assuntos, com revisão periódica e registro de dúvidas.",
+  "category": "Produtividade",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Artigos",
+      "style": "DOCUMENT",
+      "layout": {
+        "title": "Título",
+        "description": "Conteúdo",
+        "category": "Assunto"
+      },
+      "fields": [
+        {
+          "name": "Título",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Assunto",
+          "type": "CATEGORY",
+          "categories": [
+            {
+              "label": "Produto",
+              "children": [
+                "Primeiros passos",
+                "Funcionalidades",
+                "Limitações conhecidas"
+              ]
+            },
+            {
+              "label": "Processos",
+              "children": [
+                "Atendimento",
+                "Financeiro",
+                "Compras"
+              ]
+            },
+            {
+              "label": "Tecnologia",
+              "children": [
+                "Ambientes",
+                "Integrações",
+                "Segurança"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Conteúdo",
+          "type": "TEXT_LONG",
+          "format": "RICH_TEXT"
+        },
+        {
+          "name": "Resumo",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Revisado em",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Revisar até",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Rascunho",
+              "color": "#64748b"
+            },
+            {
+              "label": "Publicado",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Desatualizado",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Anexos",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Autor",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Título": "Como abrir um chamado de suporte",
+          "Assunto": "Atendimento",
+          "Resumo": "Passo a passo do portal até o acompanhamento.",
+          "Revisado em": "02/06/2026",
+          "Revisar até": "02/12/2026",
+          "Situação": "Publicado"
+        },
+        {
+          "Título": "Ambientes: produção, homologação e sandbox",
+          "Assunto": "Ambientes",
+          "Resumo": "Para que serve cada ambiente e quem tem acesso.",
+          "Revisado em": "15/05/2026",
+          "Revisar até": "15/11/2026",
+          "Situação": "Publicado"
+        },
+        {
+          "Título": "Limites de importação de planilha",
+          "Assunto": "Limitações conhecidas",
+          "Resumo": "Tamanho máximo, formatos e erros comuns.",
+          "Revisado em": "10/01/2026",
+          "Revisar até": "10/07/2026",
+          "Situação": "Desatualizado"
+        }
+      ]
+    },
+    {
+      "name": "Glossário",
+      "fields": [
+        {
+          "name": "Termo",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Definição",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Sinônimos",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Artigo",
+          "type": "RELATIONSHIP",
+          "table": "Artigos"
+        }
+      ],
+      "rows": [
+        {
+          "Termo": "Homologação",
+          "Definição": "Ambiente de testes que espelha produção.",
+          "Sinônimos": "staging, HML",
+          "Artigo": "Ambientes: produção, homologação e sandbox"
+        },
+        {
+          "Termo": "Chamado",
+          "Definição": "Registro formal de uma solicitação ao suporte.",
+          "Sinônimos": "ticket",
+          "Artigo": "Como abrir um chamado de suporte"
+        }
+      ]
+    },
+    {
+      "name": "Dúvidas Frequentes",
+      "fields": [
+        {
+          "name": "Pergunta",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Resposta",
+          "type": "TEXT_LONG",
+          "format": "RICH_TEXT"
+        },
+        {
+          "name": "Vezes perguntada",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Artigo",
+          "type": "RELATIONSHIP",
+          "table": "Artigos"
+        }
+      ],
+      "rows": [
+        {
+          "Pergunta": "Posso importar mais de 10 mil linhas de uma vez?",
+          "Vezes perguntada": "23",
+          "Artigo": "Limites de importação de planilha"
+        }
+      ]
+    }
+  ]
+}

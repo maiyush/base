@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= t('mail.recovery_title') %></title>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f9fafb;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #f9fafb;">
+    <tr>
+      <td align="center" style="padding: 40px 20px;">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+          <!-- Header -->
+          <tr>
+            <td style="background-color: #6366f1; padding: 40px 40px 30px; border-radius: 8px 8px 0 0; text-align: center;">
+              <div style="width: 60px; height: 60px; background-color: #f5f3ff; border-radius: 50%; margin: 0 auto 20px; display: inline-block; line-height: 60px;">
+                <span style="font-size: 32px; color: #6366f1;">&#10070;</span>
+              </div>
+              <h1 style="margin: 0; color: #f5f3ff; font-size: 28px; font-weight: 600;">
+                <%= t('mail.recovery_title') %>
+              </h1>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding: 40px;">
+              <p style="margin: 0 0 20px; color: #1f2937; font-size: 16px; line-height: 1.6;">
+                <%= t('mail.hello') %> <strong><%= name %></strong>!
+              </p>
+              <p style="margin: 0 0 30px; color: #1f2937; font-size: 16px; line-height: 1.6;">
+                <%= t('mail.recovery_body') %>
+              </p>
+
+              <!-- Code Box -->
+              <div style="background-color: #f5f3ff; border: 2px solid #6366f1; border-radius: 12px; padding: 30px; margin: 0 0 30px; text-align: center;">
+                <p style="margin: 0 0 10px; color: #6b7280; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
+                  <%= t('mail.recovery_code_label') %>
+                </p>
+                <p style="margin: 0; font-family: 'Courier New', Courier, monospace; font-size: 40px; font-weight: 700; color: #6366f1; letter-spacing: 8px;">
+                  <%= code %>
+                </p>
+              </div>
+
+              <div style="background-color: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px 20px; margin: 0 0 30px; border-radius: 0 8px 8px 0;">
+                <p style="margin: 0; color: #92400e; font-size: 14px; line-height: 1.6;">
+                  <%= t('mail.recovery_expires') %> <strong><%= t('mail.recovery_expires_minutes') %></strong><%= t('mail.recovery_not_you') %>
+                </p>
+              </div>
+
+              <p style="margin: 0; color: #6b7280; font-size: 14px; line-height: 1.6;">
+                <%= t('mail.recovery_security') %>
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #f9fafb; padding: 30px 40px; border-radius: 0 0 8px 8px; border-top: 1px solid #e5e7eb;">
+              <p style="margin: 0; color: #6b7280; font-size: 12px; text-align: center; line-height: 1.6;">
+                &copy; <%= new Date().getFullYear() %> LowCodeJS. <%= t('mail.footer_rights') %>
+              </p>
+              <p style="margin: 10px 0 0; color: #9ca3af; font-size: 11px; text-align: center;">
+                <%= t('mail.footer_auto') %>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

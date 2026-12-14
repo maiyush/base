@@ -1,0 +1,312 @@
+{
+  "id": "contracts-and-sla",
+  "name": "Contratos e SLA",
+  "prefix": "Contratos",
+  "description": "Contratos vigentes com indicadores de nível de serviço, aditivos e alerta de vencimento.",
+  "category": "Jurídico",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Partes",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Documento",
+          "type": "TEXT_SHORT",
+          "format": "CNPJ"
+        },
+        {
+          "name": "Papel",
+          "type": "DROPDOWN",
+          "options": [
+            "Contratante",
+            "Contratada",
+            "Interveniente"
+          ]
+        },
+        {
+          "name": "E-mail",
+          "type": "TEXT_SHORT",
+          "format": "EMAIL"
+        },
+        {
+          "name": "Responsável legal",
+          "type": "TEXT_SHORT"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Grupo Atlântico S.A.",
+          "Documento": "26.926.926/0001-04",
+          "Papel": "Contratante",
+          "E-mail": "juridico@atlantico.com.br",
+          "Responsável legal": "Dra. Márcia Leal"
+        },
+        {
+          "Nome": "Serviços Ápice Ltda",
+          "Documento": "27.927.927/0001-28",
+          "Papel": "Contratada",
+          "E-mail": "contratos@apice.com.br",
+          "Responsável legal": "Dr. Ivan Costa"
+        }
+      ]
+    },
+    {
+      "name": "Contratos",
+      "fields": [
+        {
+          "name": "Número",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Objeto",
+          "type": "TEXT_LONG",
+          "format": "RICH_TEXT"
+        },
+        {
+          "name": "Assinatura",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Vigência até",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Valor global",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Renovação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Automática",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Mediante aditivo",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Não renovável",
+              "color": "#64748b"
+            }
+          ]
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Vigente",
+              "color": "#22c55e"
+            },
+            {
+              "label": "A vencer",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Encerrado",
+              "color": "#64748b"
+            }
+          ]
+        },
+        {
+          "name": "Via assinada",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Contratante",
+          "type": "RELATIONSHIP",
+          "table": "Partes"
+        },
+        {
+          "name": "Gestor",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Número": "CT-2025-0088",
+          "Objeto": "Prestação de serviços de manutenção predial.",
+          "Assinatura": "01/09/2025",
+          "Vigência até": "31/08/2026",
+          "Valor global": "720000.00",
+          "Renovação": "Mediante aditivo",
+          "Situação": "Vigente",
+          "Contratante": "Grupo Atlântico S.A."
+        },
+        {
+          "Número": "CT-2024-0031",
+          "Objeto": "Licenciamento de software de gestão.",
+          "Assinatura": "15/01/2024",
+          "Vigência até": "14/01/2026",
+          "Valor global": "180000.00",
+          "Renovação": "Automática",
+          "Situação": "Encerrado",
+          "Contratante": "Grupo Atlântico S.A."
+        }
+      ]
+    },
+    {
+      "name": "Indicadores de SLA",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Meta",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Unidade",
+          "type": "DROPDOWN",
+          "options": [
+            "Percentual",
+            "Horas",
+            "Dias",
+            "Ocorrências"
+          ]
+        },
+        {
+          "name": "Penalidade",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Contrato",
+          "type": "RELATIONSHIP",
+          "table": "Contratos"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Tempo de resposta a chamado crítico",
+          "Meta": "2.0",
+          "Unidade": "Horas",
+          "Penalidade": "Desconto de 2% na fatura do mês.",
+          "Contrato": "CT-2025-0088"
+        },
+        {
+          "Nome": "Disponibilidade mensal",
+          "Meta": "99.5",
+          "Unidade": "Percentual",
+          "Penalidade": "Desconto proporcional.",
+          "Contrato": "CT-2025-0088"
+        }
+      ]
+    },
+    {
+      "name": "Medições",
+      "fields": [
+        {
+          "name": "Referência",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Competência",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Valor apurado",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Atingiu",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Sim",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Não",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Indicador",
+          "type": "RELATIONSHIP",
+          "table": "Indicadores de SLA"
+        },
+        {
+          "name": "Apurador",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Referência": "MED-06/2026-DISP",
+          "Competência": "06/2026",
+          "Valor apurado": "99.82",
+          "Atingiu": "Sim",
+          "Indicador": "Disponibilidade mensal"
+        }
+      ]
+    },
+    {
+      "name": "Aditivos",
+      "fields": [
+        {
+          "name": "Número",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Tipo",
+          "type": "DROPDOWN",
+          "options": [
+            "Prorrogação",
+            "Reajuste",
+            "Escopo",
+            "Rescisão"
+          ]
+        },
+        {
+          "name": "Resumo",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Documento",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Contrato",
+          "type": "RELATIONSHIP",
+          "table": "Contratos"
+        }
+      ],
+      "rows": [
+        {
+          "Número": "AD-2026-001",
+          "Data": "10/03/2026",
+          "Tipo": "Reajuste",
+          "Resumo": "Reajuste de 4,2% pelo IPCA acumulado.",
+          "Contrato": "CT-2025-0088"
+        }
+      ]
+    }
+  ]
+}

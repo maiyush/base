@@ -1,0 +1,17 @@
+{
+  "id": "nature",
+  "name": "Natureza",
+  "version": "1.0.0",
+  "author": "tweakcn (Apache-2.0)",
+  "description": "Verde-folha e marrom de terra sobre fundo de papel.",
+  "preview": "preview.webp",
+  "fonts": [],
+  "supports": {
+    "darkMode": true
+  },
+  "customizable": [
+    "primary",
+    "radius",
+    "fontSans"
+  ]
+}

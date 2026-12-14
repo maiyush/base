@@ -1,0 +1,17 @@
+{
+  "permission_required": "At least one permission must be provided for the user group",
+  "reference_not_found": "Permission or group does not exist",
+  "cannot_include_system_group": "A group cannot include the system group \"{name}\"",
+  "system_group_name_reserved": "Name reserved for a system group",
+  "group_exists": "The group already exists",
+  "group_self_reference": "A group cannot include itself",
+  "group_cycle_detected": "Circular group hierarchy detected",
+  "system_group_not_editable": "System groups cannot be edited",
+  "already_trashed": "The group is already in the trash",
+  "not_trashed": "The group is not in the trash",
+  "system_group_not_deletable": "System groups cannot be deleted",
+  "group_has_users": "The group has assigned users",
+  "not_found": "User group not found",
+  "cannot_edit_own_group": "You cannot edit a group you belong to",
+  "field_error_system_group": "A group cannot include the system group \"{name}\""
+}

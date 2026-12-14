@@ -1,0 +1,403 @@
+{
+  "id": "real-estate",
+  "name": "Imobiliária",
+  "prefix": "Imóveis",
+  "description": "Carteira de imóveis com fotos, proprietários, visitas agendadas e propostas recebidas.",
+  "category": "Imobiliário",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Proprietários",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Documento",
+          "type": "TEXT_SHORT",
+          "format": "CPF"
+        },
+        {
+          "name": "Telefone",
+          "type": "TEXT_SHORT",
+          "format": "PHONE"
+        },
+        {
+          "name": "E-mail",
+          "type": "TEXT_SHORT",
+          "format": "EMAIL"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Antônio Vasques",
+          "Documento": "369.258.147-55",
+          "Telefone": "(11) 96666-8888"
+        },
+        {
+          "Nome": "Espólio Rocha",
+          "Documento": "741.963.852-73",
+          "Telefone": "(11) 97777-9999"
+        }
+      ]
+    },
+    {
+      "name": "Imóveis",
+      "style": "MOSAIC",
+      "fields": [
+        {
+          "name": "Título",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Código",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Finalidade",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Venda",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Locação",
+              "color": "#3b82f6"
+            },
+            {
+              "label": "Venda e locação",
+              "color": "#8b5cf6"
+            }
+          ]
+        },
+        {
+          "name": "Tipo",
+          "type": "DROPDOWN",
+          "options": [
+            "Apartamento",
+            "Casa",
+            "Sala comercial",
+            "Galpão",
+            "Terreno"
+          ]
+        },
+        {
+          "name": "Endereço",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Bairro",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Cidade",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Área em m²",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Dormitórios",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Vagas",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Preço",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Condomínio",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "IPTU",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Fotos",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Descrição",
+          "type": "TEXT_LONG",
+          "format": "RICH_TEXT"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Disponível",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Reservado",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Negociado",
+              "color": "#64748b"
+            }
+          ]
+        },
+        {
+          "name": "Proprietário",
+          "type": "RELATIONSHIP",
+          "table": "Proprietários"
+        },
+        {
+          "name": "Corretor",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Título": "Apartamento 3 dormitórios — Vila Mariana",
+          "Código": "AP-3312",
+          "Finalidade": "Venda",
+          "Tipo": "Apartamento",
+          "Bairro": "Vila Mariana",
+          "Cidade": "São Paulo",
+          "Área em m²": "92.0",
+          "Dormitórios": "3",
+          "Vagas": "2",
+          "Preço": "890000.00",
+          "Condomínio": "980.00",
+          "IPTU": "2400.00",
+          "Situação": "Disponível",
+          "Proprietário": "Antônio Vasques",
+          "Descrição": "Andar alto, sol da manhã, reformado em 2024."
+        },
+        {
+          "Título": "Sala comercial — Centro",
+          "Código": "SL-1180",
+          "Finalidade": "Locação",
+          "Tipo": "Sala comercial",
+          "Bairro": "Centro",
+          "Cidade": "São Paulo",
+          "Área em m²": "48.0",
+          "Dormitórios": "0",
+          "Vagas": "1",
+          "Preço": "3200.00",
+          "Condomínio": "740.00",
+          "IPTU": "900.00",
+          "Situação": "Disponível",
+          "Proprietário": "Espólio Rocha",
+          "Descrição": "Prédio com portaria 24h, próximo ao metrô."
+        },
+        {
+          "Título": "Casa térrea com quintal — Butantã",
+          "Código": "CA-0907",
+          "Finalidade": "Venda e locação",
+          "Tipo": "Casa",
+          "Bairro": "Butantã",
+          "Cidade": "São Paulo",
+          "Área em m²": "150.0",
+          "Dormitórios": "4",
+          "Vagas": "3",
+          "Preço": "1150000.00",
+          "Condomínio": "0.00",
+          "IPTU": "3100.00",
+          "Situação": "Reservado",
+          "Proprietário": "Antônio Vasques",
+          "Descrição": "Quintal amplo, edícula nos fundos."
+        }
+      ],
+      "layout": {
+        "title": "Título",
+        "description": "Descrição",
+        "cover": "Fotos"
+      }
+    },
+    {
+      "name": "Interessados",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Telefone",
+          "type": "TEXT_SHORT",
+          "format": "PHONE"
+        },
+        {
+          "name": "E-mail",
+          "type": "TEXT_SHORT",
+          "format": "EMAIL"
+        },
+        {
+          "name": "Interesse",
+          "type": "DROPDOWN",
+          "options": [
+            "Comprar",
+            "Alugar",
+            "Investir"
+          ]
+        },
+        {
+          "name": "Faixa de preço",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Família Nogueira",
+          "Telefone": "(11) 98181-2323",
+          "Interesse": "Comprar",
+          "Faixa de preço": "950000.00"
+        },
+        {
+          "Nome": "Startup Órbita",
+          "Telefone": "(11) 98282-3434",
+          "Interesse": "Alugar",
+          "Faixa de preço": "4000.00"
+        }
+      ]
+    },
+    {
+      "name": "Visitas",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY_HH_MM_SS"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Agendada",
+              "color": "#3b82f6"
+            },
+            {
+              "label": "Realizada",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Cancelada",
+              "color": "#64748b"
+            }
+          ]
+        },
+        {
+          "name": "Retorno",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Imóvel",
+          "type": "RELATIONSHIP",
+          "table": "Imóveis"
+        },
+        {
+          "name": "Interessado",
+          "type": "RELATIONSHIP",
+          "table": "Interessados"
+        },
+        {
+          "name": "Corretor",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "VIS-0705-3312",
+          "Data": "05/07/2026 10:00:00",
+          "Situação": "Realizada",
+          "Retorno": "Gostaram do imóvel, vão avaliar financiamento.",
+          "Imóvel": "Apartamento 3 dormitórios — Vila Mariana",
+          "Interessado": "Família Nogueira"
+        }
+      ]
+    },
+    {
+      "name": "Propostas",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Valor ofertado",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Condições",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Em análise",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Aceita",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Recusada",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Imóvel",
+          "type": "RELATIONSHIP",
+          "table": "Imóveis"
+        },
+        {
+          "name": "Interessado",
+          "type": "RELATIONSHIP",
+          "table": "Interessados"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "PRO-0710-3312",
+          "Data": "10/07/2026",
+          "Valor ofertado": "845000.00",
+          "Condições": "Entrada de 30% e financiamento do saldo.",
+          "Situação": "Em análise",
+          "Imóvel": "Apartamento 3 dormitórios — Vila Mariana",
+          "Interessado": "Família Nogueira"
+        }
+      ]
+    }
+  ]
+}

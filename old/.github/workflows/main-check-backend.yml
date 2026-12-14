@@ -1,0 +1,445 @@
+name: Check Backend
+
+# Portoes do backend na ordem da regua (tooling.md §7): o barato reprova antes
+# do que sobe container. Chamado pelo `ci.yml` (PR) e pelo `main.yml` (push):
+# o PR passa pela mesma regua do deploy (tooling.md §8.1).
+#
+# Install uma vez, na raiz do workspace; cada passo filtra o pacote com
+# `--fail-if-no-match`, para caminho errado reprovar em vez de passar sem rodar
+# nada (_doc-lib/pnpm.md#filtering). O `shared/` passa pelos portoes dele antes
+# do backend, e e compilado para `dist/`, que e o que o backend importa
+# (tooling.md §1 e §7).
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    # O `openapi:check`, o `openapi:verify` e o `check:guards` sobem o kernel, e o `onReady` do
+    # loader de extensoes vai ao banco: sem Mongo o boot estoura por timeout. O
+    # Postgres liga o pool que o kernel registra no boot. Portas iguais as de
+    # `backend/docker-compose.yml`, para o `backend/.env.test` versionado valer sem troca.
+    # O Mongo sobe pelo proprio compose (passo "Mongo em replica set"): o
+    # `services:` do Actions nao aceita o entrypoint do replica set de um no.
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6479:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: lowcodejs
+          POSTGRES_PASSWORD: lowcodejs
+          POSTGRES_DB: lowcodejs_data
+        ports:
+          - 5532:5432
+        options: >-
+          --health-cmd "pg_isready -U lowcodejs -d lowcodejs_data"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+
+      # Replica set de um no: a escrita encadeada roda em transacao
+      # (_doc-lib/mongodb.md#crud/transactions). `--wait` segura ate o
+      # healthcheck ver o no como primario.
+      - name: Mongo em replica set
+        run: docker compose -f backend/docker-compose.yml up -d --wait mongo
+
+      # pnpm na versao de `devEngines.packageManager` e o Node pelo `runtime`, sem
+      # `actions/setup-node` (_doc-lib/pnpm.md#continuous-integration).
+      - name: Setup pnpm e Node
+        uses: pnpm/setup@a0881977cd8ea73b1ed212236c99ca10dcc80cf4 # v3.1.1
+        with:
+          runtime: node@24
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # `shared/` antes do backend (tooling.md §7): typecheck, unit e o build
+      # para `dist/`, que os passos seguintes importam.
+      - name: Shared (check, unit, build)
+        run: |
+          pnpm --filter ./shared --fail-if-no-match check
+          pnpm --filter ./shared --fail-if-no-match test:unit
+          pnpm --filter ./shared --fail-if-no-match build
+
+      # `backend/.env.test` e versionado (valores de teste); chave JWT, segredo
+      # de cookie e chaves de cofre saem novos a cada execucao no
+      # `backend/.env.test.local`, pelo gerador do proprio projeto. Chave de
+      # teste nao e segredo: nenhum `secrets.*` entra no job, e o PR de fork
+      # roda igual. O Postgres liga o pool (os specs do driver Postgres e a
+      # etapa `database` do wizard dependem dele).
+      - name: Ambiente de teste
+        run: |
+          bash backend/scripts/credential-generator.sh
+          echo 'DATA_POSTGRES_URL=postgres://lowcodejs:lowcodejs@127.0.0.1:5532/lowcodejs_data' >> backend/.env.test.local
+
+      # Autor unico, terceira camada (tooling.md §6, regua #214): pega o commit
+      # feito com `--no-verify` ou numa maquina sem o hook `commit-msg`.
+      - name: Autor unico
+        if: github.event_name == 'pull_request'
+        # A base chega por `env:`, nunca interpolada no `run:` (tooling.md §9).
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          log=$(git log --format='%an <%ae>%n%B' "origin/$BASE_REF..HEAD")
+          if printf '%s\n' "$log" | grep -qiE '^(co-authored-by|claude-session):|generated with|noreply@anthropic\.com|anthropic\.com/claude'; then
+            echo '::error::trailer ou marca de agente num commit do PR'; exit 1
+          fi
+          if git log --format='%ae' "origin/$BASE_REF..HEAD" | grep -vqx 'jhollyfer.fr@gmail.com'; then
+            echo '::error::autor fora do permitido num commit do PR'; exit 1
+          fi
+
+      # O `eslint .` com tipo do backend passa do heap padrao do Node (cai com
+      # "JavaScript heap out of memory"): o teto sobe so neste passo.
+      - name: Lint
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: pnpm --filter ./backend --fail-if-no-match lint --max-warnings 0
+
+      - name: Typecheck
+        run: pnpm --filter ./backend --fail-if-no-match typecheck
+
+      - name: Pattern e authz
+        run: pnpm --filter ./backend --fail-if-no-match pattern:check && pnpm --filter ./backend --fail-if-no-match authz:check
+
+      # Passo 4 da regua (tooling.md §7): direcao das camadas e ciclo, com o
+      # baseline das violacoes que a migracao estrutural ainda zera.
+      - name: Camadas (depcruise)
+        run: pnpm --filter ./backend --fail-if-no-match depcruise
+
+      # Grafo de DI do fastify-decorators resolvido inteiro: dependencia que nao
+      # existe falharia so em runtime (tooling.md §7, passo 9).
+      - name: DI check
+        env:
+          NODE_ENV: test
+        run: pnpm --filter ./backend --fail-if-no-match di:check
+
+      # `NODE_ENV=test` no passo: e ele que faz o `start/env.ts` ler o
+      # `.env.test` (tooling.md §7, ENV no passo).
+      - name: Contrato da API
+        env:
+          NODE_ENV: test
+        run: pnpm --filter ./backend --fail-if-no-match openapi:check
+
+      # O serializer do Fastify coage em silencio o que nao bate com o schema
+      # publicado; o verify compara a resposta real com a serializada
+      # (backend.md §10, openapi.md #verificacao-de-serializacao).
+      - name: Serializacao da API
+        env:
+          NODE_ENV: test
+        run: pnpm --filter ./backend --fail-if-no-match openapi:verify
+
+      - name: Testes unitarios
+        run: pnpm --filter ./backend --fail-if-no-match test:unit
+
+      # As definicoes do catalogo de apps sao dado versionado; o validador
+      # cobra tambem o que so o frontend cobra (ex.: `estilo: CALENDAR` sem
+      # campo de data). Le JSON do disco, sem banco nem rede.
+      - name: Definicoes do catalogo de apps
+        run: node backend/scripts/validate-repository-apps.mjs
+
+      # DI e escopo: sobem a aplicacao, por isso ficam no job que tem os
+      # servicos (tooling.md §7, passo 9). Smoke de boot nao ha: toda spec E2E
+      # boota a aplicacao (backend.md §10).
+      - name: Guardas de boot (DI, escopo)
+        env:
+          NODE_ENV: test
+        run: pnpm --filter ./backend --fail-if-no-match check:guards
+
+      # Typecheck de dev e build de producao usam configs diferentes o bastante
+      # para um passar e o outro falhar (tooling.md §7, passo 10).
+      - name: Build
+        run: pnpm --filter ./backend --fail-if-no-match build
+
+  # A suite e2e duas vezes, uma por banco das tabelas de dados: Mongo e
+  # Postgres (`TEST_DATA_DRIVER=postgres`, ver
+  # `tests/database-lifecycle-fixtures.ts`). Verde num e vermelho no
+  # outro e lacuna de paridade do driver.
+  #
+  # Cada banco em 4 shards (`--shard=i/4`), cada shard com os proprios servicos
+  # e 4 workers (o runner tem 4 vCPUs; `TEST_MAX_WORKERS` fixa, em vez de
+  # deixar o Vitest adivinhar). O relatorio blob de cada shard e juntado no job
+  # `e2e-report` (tooling.md §10.6, DECISIONS #253;
+  # _doc-lib/vitest.md#improving-performance, https://vitest.dev/guide/improving-performance#sharding;
+  # _doc-lib/vitest.md#config/maxworkers).
+  e2e:
+    needs: check
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        driver: [mongo, postgres]
+        shard: [1, 2, 3, 4]
+
+    # O Mongo sobe pelo compose, como no job `check` (passo "Mongo em replica set").
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6479:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: lowcodejs
+          POSTGRES_PASSWORD: lowcodejs
+          POSTGRES_DB: lowcodejs_data
+        ports:
+          - 5532:5432
+        options: >-
+          --health-cmd "pg_isready -U lowcodejs -d lowcodejs_data"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Mongo em replica set
+        run: docker compose -f backend/docker-compose.yml up -d --wait mongo
+
+      - name: Setup pnpm e Node
+        uses: pnpm/setup@a0881977cd8ea73b1ed212236c99ca10dcc80cf4 # v3.1.1
+        with:
+          runtime: node@24
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build do shared
+        run: pnpm --filter ./shared --fail-if-no-match build
+
+      - name: Ambiente de teste
+        run: |
+          bash backend/scripts/credential-generator.sh
+          echo 'DATA_POSTGRES_URL=postgres://lowcodejs:lowcodejs@127.0.0.1:5532/lowcodejs_data' >> backend/.env.test.local
+
+      # MinIO de teste (tooling.md §8.4): imagem compilada do codigo-fonte, com
+      # a camada de build em cache. Precisa de `command`, entao nao cabe em
+      # `services:`; sobe pelo compose de teste, na porta que os specs de upload
+      # usam (`tests/upload-fixtures.ts`, 127.0.0.1:9100), com um bucket por
+      # worker (`infra/minio/minio-setup.sh`).
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4
+
+      - name: Imagem do MinIO de teste
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7
+        with:
+          context: backend/infra/minio
+          load: true
+          tags: lowcodejs-minio-test:2025-10-15
+          cache-from: type=gha,scope=minio-test
+          cache-to: type=gha,mode=max,scope=minio-test
+
+      # A espera e pelo estado, nao por `sleep`: `--wait` segura ate o
+      # healthcheck do MinIO passar, e o `minio-setup` so sai 0 com o bucket
+      # privado e o usuario de escopo minimo criados.
+      - name: MinIO de teste
+        run: |
+          docker compose -f backend/docker-compose.yml up -d --no-build --wait minio
+          docker compose -f backend/docker-compose.yml run --rm --no-build minio-setup
+
+      # `github-actions`: cada teste que falha vira anotacao no check-run. O
+      # `json` lista os arquivos que falharam, para a reexecucao; o `blob` vai
+      # para o `e2e-report`. A saida vai tambem para `e2e-output.log`.
+      # O script roda em `backend/`: os relatorios caem la, ao lado do log.
+      - name: Testes e2e (${{ matrix.driver }} ${{ matrix.shard }}/4)
+        id: e2e
+        continue-on-error: true
+        env:
+          # Vazio em Mongo: o harness so liga com o valor `postgres`.
+          TEST_DATA_DRIVER: ${{ matrix.driver == 'postgres' && 'postgres' || '' }}
+          TEST_MAX_WORKERS: 4
+          VITEST_BLOB_LABEL: ${{ matrix.driver }}
+        run: |
+          set -o pipefail
+          pnpm --filter ./backend --fail-if-no-match test:e2e \
+            --shard=${{ matrix.shard }}/4 \
+            --reporter=default --reporter=github-actions --reporter=json \
+            --outputFile.json=e2e-report.json \
+            --reporter=blob --outputFile.blob=.vitest/blob/e2e-${{ matrix.driver }}-${{ matrix.shard }}.json \
+            2>&1 | tee backend/e2e-output.log
+
+      # So o que falhou roda de novo, uma vez: um arquivo que passa aqui fica
+      # como aviso no check-run (instavel, e se investiga), e o que falha de
+      # novo reprova o job (tooling.md §10.6).
+      - name: Reexecucao do que falhou (${{ matrix.driver }} ${{ matrix.shard }}/4)
+        if: steps.e2e.outcome == 'failure'
+        working-directory: backend
+        env:
+          TEST_DATA_DRIVER: ${{ matrix.driver == 'postgres' && 'postgres' || '' }}
+          TEST_MAX_WORKERS: 4
+        run: |
+          test -f e2e-report.json || { echo '::error::e2e sem relatorio json'; exit 1; }
+          failed=$(node -e "const r=require('./e2e-report.json');console.log(r.testResults.filter(t=>t.status!=='passed').map(t=>require('path').relative(process.cwd(),t.name)).join(' '))")
+          test -n "$failed" || { echo '::error::e2e falhou sem arquivo falho (erro fora de teste)'; exit 1; }
+          echo "::warning title=Reexecucao do e2e::$failed"
+          set -o pipefail
+          pnpm exec vitest run --config vitest.e2e.config.ts --project e2e --project e2e-isolated \
+            --reporter=default --reporter=github-actions $failed 2>&1 | tee e2e-rerun.log
+
+      - name: Fim da saida do e2e (${{ matrix.driver }} ${{ matrix.shard }}/4)
+        if: failure() || steps.e2e.outcome == 'failure'
+        working-directory: backend
+        run: |
+          test -f e2e-output.log || exit 0
+          tail -n 60 e2e-output.log | sed 's/\x1b\[[0-9;]*m//g' > e2e-tail.log
+          node -e "const t=require('fs').readFileSync('e2e-tail.log','utf8').replace(/%/g,'%25').replace(/\r/g,'%0D').replace(/\n/g,'%0A');console.log('::error title=Fim da saida do e2e::'+t)"
+
+      - name: Blob do shard (${{ matrix.driver }} ${{ matrix.shard }}/4)
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: e2e-blob-${{ matrix.driver }}-${{ matrix.shard }}
+          path: backend/.vitest/blob/
+          include-hidden-files: true
+          retention-days: 7
+
+      - name: Relatorio do e2e (${{ matrix.driver }} ${{ matrix.shard }}/4)
+        if: failure() || steps.e2e.outcome == 'failure'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: e2e-report-${{ matrix.driver }}-${{ matrix.shard }}
+          path: |
+            backend/e2e-report.json
+            backend/e2e-output.log
+            backend/e2e-rerun.log
+          retention-days: 7
+
+  # Junta os blobs dos 8 shards num relatorio so (contagem total de arquivos e
+  # testes, por banco), sem rodar teste (`vitest --merge-reports`,
+  # https://vitest.dev/guide/improving-performance#sharding).
+  e2e-report:
+    needs: e2e
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Setup pnpm e Node
+        uses: pnpm/setup@a0881977cd8ea73b1ed212236c99ca10dcc80cf4 # v3.1.1
+        with:
+          runtime: node@24
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Blobs dos shards
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: e2e-blob-*
+          path: backend/.vitest/blob
+          merge-multiple: true
+
+      - name: Relatorio unico
+        working-directory: backend
+        run: pnpm exec vitest run --config vitest.e2e.config.ts --merge-reports=.vitest/blob --reporter=default --reporter=json --outputFile.json=e2e-merged.json
+
+      - name: Publica o relatorio
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: e2e-report-merged
+          path: backend/e2e-merged.json
+          retention-days: 7
+
+  # Suite do plugin de importacao entre instalacoes (`*.import.spec.ts`), com os
+  # dois Mongos do profile `import` de `backend/docker-compose.yml` (mesmas
+  # portas e credenciais): a instalacao legada (origem, so leitura) e a atual
+  # (destino). O `.env.test.import` aponta o DATABASE_URL para o destino.
+  import:
+    needs: check
+    runs-on: ubuntu-latest
+
+    services:
+      mongo-source:
+        image: mongo:8.2
+        env:
+          # Root so para o seed montar a instalacao legada; o plugin conecta
+          # com o usuario `importer` (role `read`) que o proprio seed cria.
+          MONGO_INITDB_ROOT_USERNAME: root
+          MONGO_INITDB_ROOT_PASSWORD: root
+        ports:
+          - 27018:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1})'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      # O destino (`mongo-target`) sobe pelo compose, em replica set (passo
+      # "Mongo de destino em replica set").
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6479:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      # O destino grava pela aplicacao, com transacao: replica set de um no.
+      - name: Mongo de destino em replica set
+        run: docker compose -f backend/docker-compose.yml --profile import up -d --wait mongo-target
+
+      - name: Setup pnpm e Node
+        uses: pnpm/setup@a0881977cd8ea73b1ed212236c99ca10dcc80cf4 # v3.1.1
+        with:
+          runtime: node@24
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build do shared
+        run: pnpm --filter ./shared --fail-if-no-match build
+
+      - name: Ambiente de teste
+        run: |
+          bash backend/scripts/credential-generator.sh
+          cp backend/.env.test.import.example backend/.env.test.import
+
+      - name: Semear a instalacao legada
+        run: pnpm --filter ./backend --fail-if-no-match test:import:seed
+
+      - name: Testes de importacao
+        run: pnpm --filter ./backend --fail-if-no-match test:import

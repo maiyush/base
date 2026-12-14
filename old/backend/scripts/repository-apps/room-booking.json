@@ -1,0 +1,228 @@
+{
+  "id": "room-booking",
+  "name": "Reserva de Salas",
+  "prefix": "Salas",
+  "description": "Agenda de salas e recursos compartilhados, com capacidade por sala e registro de uso efetivo após a reunião.",
+  "category": "Produtividade",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Salas",
+      "style": "CARD",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Andar",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Capacidade",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Recursos",
+          "type": "DROPDOWN",
+          "multiple": true,
+          "options": [
+            "Projetor",
+            "TV",
+            "Videoconferência",
+            "Quadro branco",
+            "Telefone"
+          ]
+        },
+        {
+          "name": "Foto",
+          "type": "FILE",
+          "multiple": true
+        },
+        {
+          "name": "Observações",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Sala Vitória",
+          "Andar": "3º",
+          "Capacidade": "12",
+          "Recursos": [
+            "Projetor",
+            "Videoconferência"
+          ],
+          "Observações": "Reservar com uma hora de antecedência."
+        },
+        {
+          "Nome": "Sala Ipê",
+          "Andar": "2º",
+          "Capacidade": "6",
+          "Recursos": [
+            "TV",
+            "Quadro branco"
+          ],
+          "Observações": "Ideal para reuniões rápidas."
+        },
+        {
+          "Nome": "Auditório",
+          "Andar": "Térreo",
+          "Capacidade": "90",
+          "Recursos": [
+            "Projetor",
+            "Videoconferência",
+            "Telefone"
+          ],
+          "Observações": "Uso mediante aprovação de Facilities."
+        }
+      ],
+      "layout": {
+        "title": "Nome",
+        "description": "Observações",
+        "cover": "Foto"
+      }
+    },
+    {
+      "name": "Reservas",
+      "style": "CALENDAR",
+      "layout": {
+        "title": "Título",
+        "description": "Descrição",
+        "startDate": "Data início",
+        "endDate": "Data término",
+        "color": "Cor"
+      },
+      "fields": [
+        {
+          "name": "Título",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Descrição",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Data início",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Data término",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Cor",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Confirmada",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Provisória",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Cancelada",
+              "color": "#64748b"
+            }
+          ]
+        },
+        {
+          "name": "Participantes previstos",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Sala",
+          "type": "RELATIONSHIP",
+          "table": "Salas"
+        },
+        {
+          "name": "Organizador",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Título": "Planejamento trimestral",
+          "Descrição": "Time de produto e engenharia.",
+          "Data início": "07/07/2026",
+          "Data término": "07/07/2026",
+          "Cor": "Confirmada",
+          "Participantes previstos": "10",
+          "Sala": "Sala Vitória"
+        },
+        {
+          "Título": "Entrevista técnica",
+          "Descrição": "Candidato para vaga de back-end.",
+          "Data início": "08/07/2026",
+          "Data término": "08/07/2026",
+          "Cor": "Provisória",
+          "Participantes previstos": "3",
+          "Sala": "Sala Ipê"
+        }
+      ]
+    },
+    {
+      "name": "Registros de Uso",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Compareceram",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Sala liberada",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Sim",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Não",
+              "color": "#ef4444"
+            }
+          ]
+        },
+        {
+          "name": "Observação",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Reserva",
+          "type": "RELATIONSHIP",
+          "table": "Reservas"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "USO-0707-VIT",
+          "Data": "07/07/2026",
+          "Compareceram": "9",
+          "Sala liberada": "Sim",
+          "Reserva": "Planejamento trimestral"
+        }
+      ]
+    }
+  ]
+}

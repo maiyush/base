@@ -1,0 +1,40 @@
+{
+  "model-outside-repository": {
+    "app/core/openapi/response.ts": 14,
+    "app/extensions/core/tools/bpm-modeler/openapi.ts": 1,
+    "app/services/relationship-deletion/relationship-deletion.service.ts": 1,
+    "app/services/relationship-fk/relationship-fk.service.ts": 1
+  },
+  "shared-with-io": {
+    "app/features/_shared.row-detail.ts": 1,
+    "app/features/_shared.row-edit.ts": 1,
+    "app/features/_shared.row-list.ts": 1,
+    "app/features/_shared.row-reorder.ts": 1,
+    "app/features/administrator/user-groups/_shared.user-group-refusal.ts": 1
+  },
+  "trash-filter": {
+    "app/extensions/apps/modules/dashboard/stats/show/show.use-case.ts": 1,
+    "app/extensions/core/tools/bpm-modeler/processes/suggest/suggest.use-case.ts": 1,
+    "app/extensions/core/tools/installation-import/introspection.service.ts": 1,
+    "app/extensions/core/tools/installation-import/test/seed-legacy-source.ts": 6,
+    "app/features/administrator/user-groups/list/list.use-case.ts": 1
+  },
+  "unlisted-suffix": {
+    "app/extensions/apps/modules/passwords/passwords.types.ts": 1,
+    "app/extensions/core/modules/repository/repository.types.ts": 1,
+    "app/extensions/core/tools/bpm-modeler/bpm-process.types.ts": 1,
+    "app/extensions/core/tools/clone-table/clone-table.constants.ts": 1,
+    "app/extensions/core/tools/clone-table/clone-table.types.ts": 1,
+    "app/extensions/core/tools/doc-transcription/doc-transcription.types.ts": 1,
+    "app/extensions/core/tools/generate-test-data/generate-test-data.types.ts": 1,
+    "app/extensions/core/tools/installation-import/ir.types.ts": 1,
+    "app/extensions/core/tools/installation-import/plan.types.ts": 1,
+    "app/extensions/core/tools/installation-import/test/helpers.import.ts": 1,
+    "app/extensions/core/tools/installation-import/test/setup.import.ts": 1,
+    "app/extensions/core/tools/tables-import-export/export-table.types.ts": 1,
+    "app/extensions/core/tools/tables-import-export/import-table.constants.ts": 1,
+    "app/extensions/core/tools/tables-import-export/import-table.types.ts": 1,
+    "app/extensions/forms/plugins/cascade-dropdown/cascade-dropdown.types.ts": 1,
+    "app/extensions/forms/plugins/conditional-fields/conditional-fields.types.ts": 1
+  }
+}

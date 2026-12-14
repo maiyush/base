@@ -1,0 +1,205 @@
+{
+  "id": "annual-budget",
+  "name": "Orçamento Anual",
+  "prefix": "Orçamento",
+  "description": "Planejado contra realizado por centro de custo e período, com as revisões que o orçamento sofre no ano.",
+  "category": "Financeiro",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Centros de Custo",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Código",
+          "type": "TEXT_SHORT"
+        },
+        {
+          "name": "Gestor",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Marketing",
+          "Código": "MKT"
+        },
+        {
+          "Nome": "Tecnologia",
+          "Código": "TEC"
+        },
+        {
+          "Nome": "Pessoas",
+          "Código": "RHU"
+        }
+      ]
+    },
+    {
+      "name": "Rubricas",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Natureza",
+          "type": "DROPDOWN",
+          "options": [
+            "Custo fixo",
+            "Custo variável",
+            "Investimento"
+          ]
+        },
+        {
+          "name": "Descrição",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Mídia paga",
+          "Natureza": "Custo variável"
+        },
+        {
+          "Nome": "Licenças de software",
+          "Natureza": "Custo fixo"
+        },
+        {
+          "Nome": "Treinamento",
+          "Natureza": "Investimento"
+        }
+      ]
+    },
+    {
+      "name": "Linhas Orçamentárias",
+      "fields": [
+        {
+          "name": "Identificação",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Exercício",
+          "type": "TEXT_SHORT",
+          "format": "INTEGER"
+        },
+        {
+          "name": "Mês",
+          "type": "DROPDOWN",
+          "options": [
+            "Janeiro",
+            "Fevereiro",
+            "Março",
+            "Abril",
+            "Maio",
+            "Junho",
+            "Julho",
+            "Agosto",
+            "Setembro",
+            "Outubro",
+            "Novembro",
+            "Dezembro"
+          ]
+        },
+        {
+          "name": "Previsto",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Realizado",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Centro de custo",
+          "type": "RELATIONSHIP",
+          "table": "Centros de Custo"
+        },
+        {
+          "name": "Rubrica",
+          "type": "RELATIONSHIP",
+          "table": "Rubricas"
+        }
+      ],
+      "rows": [
+        {
+          "Identificação": "MKT-MID-06",
+          "Exercício": "2026",
+          "Mês": "Junho",
+          "Previsto": "30000.00",
+          "Realizado": "28450.00",
+          "Centro de custo": "Marketing",
+          "Rubrica": "Mídia paga"
+        },
+        {
+          "Identificação": "TEC-LIC-06",
+          "Exercício": "2026",
+          "Mês": "Junho",
+          "Previsto": "12000.00",
+          "Realizado": "12000.00",
+          "Centro de custo": "Tecnologia",
+          "Rubrica": "Licenças de software"
+        },
+        {
+          "Identificação": "RHU-TRE-06",
+          "Exercício": "2026",
+          "Mês": "Junho",
+          "Previsto": "8000.00",
+          "Realizado": "3200.00",
+          "Centro de custo": "Pessoas",
+          "Rubrica": "Treinamento"
+        }
+      ]
+    },
+    {
+      "name": "Revisões",
+      "fields": [
+        {
+          "name": "Motivo",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Valor anterior",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Valor novo",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Linha",
+          "type": "RELATIONSHIP",
+          "table": "Linhas Orçamentárias"
+        },
+        {
+          "name": "Aprovador",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Motivo": "Antecipação de campanha",
+          "Data": "20/05/2026",
+          "Valor anterior": "25000.00",
+          "Valor novo": "30000.00",
+          "Linha": "MKT-MID-06"
+        }
+      ]
+    }
+  ]
+}

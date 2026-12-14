@@ -1,0 +1,230 @@
+{
+  "id": "accounts-payable",
+  "name": "Contas a Pagar",
+  "prefix": "Pagar",
+  "description": "Contas do fornecedor ao pagamento: vencimento, categoria de despesa e a baixa de cada título.",
+  "category": "Financeiro",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Fornecedores",
+      "fields": [
+        {
+          "name": "Razão social",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "CNPJ",
+          "type": "TEXT_SHORT",
+          "format": "CNPJ"
+        },
+        {
+          "name": "E-mail",
+          "type": "TEXT_SHORT",
+          "format": "EMAIL"
+        },
+        {
+          "name": "Telefone",
+          "type": "TEXT_SHORT",
+          "format": "PHONE"
+        },
+        {
+          "name": "Observações",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        }
+      ],
+      "rows": [
+        {
+          "Razão social": "Papelaria Central",
+          "CNPJ": "12.345.678/0001-95",
+          "E-mail": "contato@papelariacentral.com.br"
+        },
+        {
+          "Razão social": "TecnoServiços",
+          "CNPJ": "98.765.432/0001-98",
+          "E-mail": "financeiro@tecnoservicos.com.br"
+        },
+        {
+          "Razão social": "Transportes Aurora",
+          "CNPJ": "45.111.222/0001-10",
+          "Telefone": "(11) 4002-8922"
+        }
+      ]
+    },
+    {
+      "name": "Categorias de Despesa",
+      "fields": [
+        {
+          "name": "Nome",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Descrição",
+          "type": "TEXT_LONG",
+          "format": "PLAIN_TEXT"
+        },
+        {
+          "name": "Centro de custo",
+          "type": "TEXT_SHORT"
+        }
+      ],
+      "rows": [
+        {
+          "Nome": "Material de escritório",
+          "Centro de custo": "ADM"
+        },
+        {
+          "Nome": "Serviços de TI",
+          "Centro de custo": "TI"
+        },
+        {
+          "Nome": "Logística",
+          "Centro de custo": "OPE"
+        }
+      ]
+    },
+    {
+      "name": "Títulos",
+      "fields": [
+        {
+          "name": "Documento",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Valor",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Emissão",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Vencimento",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Situação",
+          "type": "DROPDOWN",
+          "options": [
+            {
+              "label": "Em aberto",
+              "color": "#f59e0b"
+            },
+            {
+              "label": "Pago",
+              "color": "#22c55e"
+            },
+            {
+              "label": "Vencida",
+              "color": "#ef4444"
+            },
+            {
+              "label": "Cancelada",
+              "color": "#64748b"
+            }
+          ]
+        },
+        {
+          "name": "Fornecedor",
+          "type": "RELATIONSHIP",
+          "table": "Fornecedores"
+        },
+        {
+          "name": "Categoria",
+          "type": "RELATIONSHIP",
+          "table": "Categorias de Despesa"
+        },
+        {
+          "name": "Responsável",
+          "type": "USER"
+        }
+      ],
+      "rows": [
+        {
+          "Documento": "NF 1201",
+          "Valor": "1250.00",
+          "Emissão": "02/06/2026",
+          "Vencimento": "02/07/2026",
+          "Situação": "Em aberto",
+          "Fornecedor": "Papelaria Central",
+          "Categoria": "Material de escritório"
+        },
+        {
+          "Documento": "NF 4477",
+          "Valor": "8900.00",
+          "Emissão": "15/06/2026",
+          "Vencimento": "15/07/2026",
+          "Situação": "Em aberto",
+          "Fornecedor": "TecnoServiços",
+          "Categoria": "Serviços de TI"
+        },
+        {
+          "Documento": "CT-e 8890",
+          "Valor": "430.75",
+          "Emissão": "20/05/2026",
+          "Vencimento": "20/06/2026",
+          "Situação": "Pago",
+          "Fornecedor": "Transportes Aurora",
+          "Categoria": "Logística"
+        }
+      ]
+    },
+    {
+      "name": "Baixas",
+      "fields": [
+        {
+          "name": "Comprovante",
+          "type": "TEXT_SHORT",
+          "required": true
+        },
+        {
+          "name": "Data",
+          "type": "DATE",
+          "format": "DD_MM_YYYY"
+        },
+        {
+          "name": "Valor pago",
+          "type": "TEXT_SHORT",
+          "format": "DECIMAL"
+        },
+        {
+          "name": "Forma",
+          "type": "DROPDOWN",
+          "options": [
+            "Boleto",
+            "Transferência",
+            "Cartão",
+            "Dinheiro",
+            "Pix"
+          ]
+        },
+        {
+          "name": "Título",
+          "type": "RELATIONSHIP",
+          "table": "Títulos"
+        },
+        {
+          "name": "Anexo",
+          "type": "FILE",
+          "multiple": true
+        }
+      ],
+      "rows": [
+        {
+          "Comprovante": "REC-0091",
+          "Data": "20/06/2026",
+          "Valor pago": "430.75",
+          "Forma": "Pix",
+          "Título": "CT-e 8890"
+        }
+      ]
+    }
+  ]
+}

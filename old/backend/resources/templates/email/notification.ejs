@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f9fafb;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #f9fafb;">
+    <tr>
+      <td align="center" style="padding: 40px 20px;">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+          <!-- Header -->
+          <tr>
+            <td style="background-color: #6366f1; padding: 40px 40px 30px; border-radius: 8px 8px 0 0; text-align: center;">
+              <h1 style="margin: 0; color: #f5f3ff; font-size: 24px; font-weight: 600;">
+                <%= title %>
+              </h1>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding: 40px;">
+              <p style="margin: 0 0 20px; color: #1f2937; font-size: 16px; line-height: 1.6;">
+                <%= message %>
+              </p>
+
+              <% if (data && Object.keys(data).length > 0) { %>
+              <!-- Data Box -->
+              <div style="background-color: #f5f3ff; border-left: 4px solid #6366f1; padding: 20px; margin: 20px 0; border-radius: 0 8px 8px 0;">
+                <h3 style="margin: 0 0 15px; color: #6366f1; font-size: 16px; font-weight: 600;">
+                  <%= t('mail.details') %>
+                </h3>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                  <% for (const [key, value] of Object.entries(data)) { %>
+                  <%
+                    // So vira botao link da propria plataforma. Antes era qualquer
+                    // valor com prefixo `http`: um card ou mensagem de forum com
+                    // uma URL externa virava botao num email assinado pelo sistema.
+                    var isPlatformLink = typeof value === 'string' &&
+                      (value === platformUrl || value.startsWith(platformUrl + '/'));
+                  %>
+                  <% if (isPlatformLink) { %>
+                  <tr>
+                    <td colspan="2" style="padding: 12px 0 4px;">
+                      <a href="<%= value %>" target="_blank" style="display: inline-block; background-color: #6366f1; color: #ffffff; padding: 10px 24px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 600;">
+                        <%= key %>
+                      </a>
+                    </td>
+                  </tr>
+                  <% } else { %>
+                  <tr>
+                    <td style="padding: 8px 0; color: #6b7280; font-size: 14px; font-weight: 600; width: 40%; vertical-align: top;">
+                      <%= key %>:
+                    </td>
+                    <td style="padding: 8px 0; color: #1f2937; font-size: 14px;">
+                      <%= value %>
+                    </td>
+                  </tr>
+                  <% } %>
+                  <% } %>
+                </table>
+              </div>
+              <% } %>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #f9fafb; padding: 30px 40px; border-radius: 0 0 8px 8px; border-top: 1px solid #e5e7eb;">
+              <p style="margin: 0; color: #6b7280; font-size: 12px; text-align: center; line-height: 1.6;">
+                &copy; <%= new Date().getFullYear() %> LowCodeJS. <%= t('mail.footer_rights') %>
+              </p>
+              <p style="margin: 10px 0 0; color: #9ca3af; font-size: 11px; text-align: center;">
+                <%= t('mail.footer_auto') %>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
